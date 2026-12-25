@@ -3,32 +3,46 @@
 <head>
 <meta charset="utf-8">
 <title>2026년 3분기 섹터별 기업 분석</title>
-<meta name="claude:search" content="국내 상장사의 2026년 3분기 실적보고서 분석을 섹터별 탭으로 묶은 페이지. 탭을 고르면 기업 목록이 나오고, 기업 이름을 누르면 주가, 분기 실적, 매출 흐름, 주요 공시를 볼 수 있습니다.">
+<meta name="claude:search" content="국내 상장사의 2026년 3분기 실적보고서 분석을 섹터별 탭으로 묶은 페이지. 탭을 고르면 기업 목록이 나오고, 기업 이름을 누르면 주가, 분기 실적, 매출 흐름, 주요 공시를 볼 수 있습니다. 눈사람과 크리스마스트리 그림으로 꾸민 화면입니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:#f7f9fc;font:15px/1.4 Inter,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
-header{flex:none;background:#101d30;color:#fff;padding:12px 20px 0}
-h1{margin:0 0 8px;font-size:17px;letter-spacing:-.02em}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+html,body{height:100%;margin:0;color-scheme:light}
+body{display:flex;flex-direction:column;background:#e9f1ee;font:16px/1.4 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
+header{flex:none;background:#b3262e;color:#fff;padding:10px 20px 0}
+h1{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:400 23px/1.2 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h1 svg{flex:none;width:44px;height:40px;border-radius:12px;background:#1d4a3a}
+nav{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:9px 9px 0 0;background:transparent;color:#c3d0e4;font:inherit;font-weight:700;cursor:pointer}
-nav button b{margin-left:3px;font-size:12px;font-weight:500;opacity:.8}
-nav button:hover{background:#1f3150}
-nav button[aria-selected=true]{background:#f7f9fc;color:#19273a}
-nav button:focus-visible{outline:2px solid #8fb4ff;outline-offset:-3px}
+nav button{flex:none;min-height:44px;padding:0 17px;border:0;border-radius:18px 18px 0 0;background:#8f1c23;color:#fff;font:400 17px Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;cursor:pointer}
+nav button b{margin-left:3px;font-size:14px;font-weight:400}
+nav button:hover{background:#7a151b}
+nav button[aria-selected=true]{background:#e9f1ee;color:#1f2b27}
+nav button:focus-visible{outline:3px solid #1d4a3a;outline-offset:-4px}
 main{position:relative;flex:1;min-height:0}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f7f9fc}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#e9f1ee}
 /* display:none이면 폭이 0이 되어 보고서 차트가 오류를 낸다 */
 iframe.off{visibility:hidden}
-#wait{position:absolute;inset:0;display:grid;place-items:center;color:#53647a}
-@media(max-width:650px){header{padding:10px 10px 0}nav button{padding:0 12px}}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#54645d}
+@media(max-width:650px){header{padding:8px 10px 0}h1{font-size:20px}h1 svg{width:36px;height:33px}nav button{padding:0 13px}}
 </style>
 </head>
 <body>
 <header>
-<h1>2026년 3분기 섹터별 기업 분석</h1>
+<h1><svg viewBox="162 86 162 147" aria-hidden="true">
+<g id="snowman"><ellipse cx="228" cy="366" rx="80" ry="9" fill="#b9d3e0"/>
+<g fill="none" stroke="#7a4a2f" stroke-width="6" stroke-linecap="round"><path d="M172 276L128 244M140 253l-4-18M142 254l-19 3M284 276L326 240M314 250l4-19M313 251l19 2"/></g>
+<circle cx="228" cy="302" r="65" fill="#fff" stroke="#c3d9e4" stroke-width="2.500"/>
+<path d="M176 341Q228 384 282 338Q262 367 228 367Q194 367 176 341z" fill="#dcebf2"/>
+<circle cx="228" cy="196" r="51" fill="#fff" stroke="#c3d9e4" stroke-width="2.500"/>
+<path d="M182 230Q228 262 274 230L280 247Q228 280 176 247z" fill="#d43c42"/><path d="M250 248L284 262Q288 294 280 318L256 312Q262 280 246 260z" fill="#b92f36"/><path d="M257 303l25 6M259 291l25 5" stroke="#ffe08a" stroke-width="4"/>
+<path d="M180 172Q184 106 236 96Q282 98 304 138Q286 136 276 172z" fill="#d43c42"/><path d="M236 96Q282 98 304 138Q286 136 276 172Q272 128 236 96z" fill="#b92f36"/><circle cx="305" cy="144" r="13" fill="#fff" stroke="#c3d9e4" stroke-width="2"/><rect x="172" y="160" width="112" height="22" rx="11" fill="#fff" stroke="#c3d9e4" stroke-width="2"/>
+<circle cx="210" cy="198" r="5.500" fill="#26323a"/><circle cx="246" cy="198" r="5.500" fill="#26323a"/><circle cx="212" cy="196" r="1.700" fill="#fff"/><circle cx="248" cy="196" r="1.700" fill="#fff"/>
+<path d="M228 204L262 213L228 217Q221 211 228 204z" fill="#f08a2c"/><path d="M208 222Q226 236 244 224" fill="none" stroke="#26323a" stroke-width="3.500" stroke-linecap="round"/>
+<circle cx="198" cy="213" r="7" fill="#f6a5a0" opacity=".65"/><circle cx="260" cy="224" r="6" fill="#f6a5a0" opacity=".5"/>
+<g fill="#26323a"><circle cx="226" cy="286" r="5"/><circle cx="226" cy="308" r="5"/><circle cx="226" cy="330" r="5"/></g></g>
+</svg>2026년 3분기 섹터별 기업 분석</h1>
 <nav role="tablist" aria-label="섹터">
 <button role="tab" id="tab-trend" aria-controls="view" data-key="trend">실적 개선 <b>65</b></button>
 <button role="tab" id="tab-semi" aria-controls="view" data-key="semi">반도체 <b>152</b></button>
@@ -37,12 +51,15 @@ iframe.off{visibility:hidden}
 <button role="tab" id="tab-marine" aria-controls="view" data-key="marine">조선·해운·방산·우주 <b>124</b></button>
 <button role="tab" id="tab-materials" aria-controls="view" data-key="materials">화학·철강·에너지 <b>166</b></button>
 <button role="tab" id="tab-beauty" aria-controls="view" data-key="beauty">화장품·미용 <b>81</b></button>
+<button role="tab" id="tab-aisw" aria-controls="view" data-key="aisw">AI 소프트웨어 <b>57</b></button>
+<button role="tab" id="tab-aihealth" aria-controls="view" data-key="aihealth">AI 헬스케어 <b>18</b></button>
+<button role="tab" id="tab-holding" aria-controls="view" data-key="holding">지주사 <b>111</b></button>
 </nav>
 </header>
 <main id="view" role="tabpanel"><p id="wait" role="status">보고서를 불러오는 중입니다.</p></main>
 <script>
 {
-  const keys = ["trend", "semi", "battery", "machinery", "marine", "materials", "beauty"];
+  const keys = ["trend", "semi", "battery", "machinery", "marine", "materials", "beauty", "aisw", "aihealth", "holding"];
   const view = document.getElementById("view");
   const frames = {}, places = {};
   let active = null;
