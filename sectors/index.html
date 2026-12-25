@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2026년 3분기 섹터별 기업 분석</title>
+<meta name="claude:search" content="국내 상장사의 2026년 3분기 실적보고서 분석을 섹터별 탭으로 묶은 페이지. 탭을 고르면 기업 목록이 나오고, 기업 이름을 누르면 주가, 분기 실적, 매출 흐름, 주요 공시를 볼 수 있습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#f7f9fc;font:15px/1.4 Inter,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
+header{flex:none;background:#101d30;color:#fff;padding:12px 20px 0}
+h1{margin:0 0 8px;font-size:17px;letter-spacing:-.02em}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:9px 9px 0 0;background:transparent;color:#c3d0e4;font:inherit;font-weight:700;cursor:pointer}
+nav button b{margin-left:3px;font-size:12px;font-weight:500;opacity:.8}
+nav button:hover{background:#1f3150}
+nav button[aria-selected=true]{background:#f7f9fc;color:#19273a}
+nav button:focus-visible{outline:2px solid #8fb4ff;outline-offset:-3px}
+main{position:relative;flex:1;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f7f9fc}
+/* display:none이면 폭이 0이 되어 보고서 차트가 오류를 낸다 */
+iframe.off{visibility:hidden}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#53647a}
+@media(max-width:650px){header{padding:10px 10px 0}nav button{padding:0 12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>2026년 3분기 섹터별 기업 분석</h1>
+<nav role="tablist" aria-label="섹터">
+<button role="tab" id="tab-trend" aria-controls="view" data-key="trend">실적 개선 <b>65</b></button>
+<button role="tab" id="tab-semi" aria-controls="view" data-key="semi">반도체 <b>152</b></button>
+<button role="tab" id="tab-battery" aria-controls="view" data-key="battery">이차전지 <b>113</b></button>
+<button role="tab" id="tab-machinery" aria-controls="view" data-key="machinery">기계·전력기기·로봇 <b>98</b></button>
+<button role="tab" id="tab-marine" aria-controls="view" data-key="marine">조선·해운·방산·우주 <b>124</b></button>
+<button role="tab" id="tab-materials" aria-controls="view" data-key="materials">화학·철강·에너지 <b>166</b></button>
+<button role="tab" id="tab-beauty" aria-controls="view" data-key="beauty">화장품·미용 <b>81</b></button>
+</nav>
+</header>
+<main id="view" role="tabpanel"><p id="wait" role="status">보고서를 불러오는 중입니다.</p></main>
+<script>
+{
+  const keys = ["trend", "semi", "battery", "machinery", "marine", "materials", "beauty"];
+  const view = document.getElementById("view");
+  const frames = {}, places = {};
+  let active = null;
+
+  // 주소 형식: #semi 또는 #semi-005930
+  function parse() {
+    const [, key, place] = location.hash.match(/^#([a-z]+)(?:-(.+))?$/) ?? [];
+    return keys.includes(key) ? [key, place ?? ""] : [keys[0], ""];
+  }
+
+  function address() {
+    const place = places[active];
+    const hash = `#${active}${place && place !== "overview" ? `-${place}` : ""}`;
+    if (location.hash !== hash) location.replace(hash);
+  }
+
+  function show(key, place) {
+    if (!frames[key] || (place && place !== places[key])) {
+      frames[key]?.remove();
+      const frame = document.createElement("iframe");
+      frame.title = document.getElementById(`tab-${key}`).textContent;
+      frame.src = `${key}.html${place ? `#${place}` : ""}`;
+      frames[key] = frame;
+      places[key] = place;
+      view.append(frame);
+    }
+    active = key;
+    for (const k of keys) {
+      const tab = document.getElementById(`tab-${k}`);
+      tab.setAttribute("aria-selected", k === key);
+      tab.tabIndex = k === key ? 0 : -1;
+      if (frames[k]) frames[k].classList.toggle("off", k !== key);
+    }
+    document.getElementById(`tab-${key}`).scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  document.querySelector("nav").addEventListener("click", (e) => {
+    const key = e.target.closest("button")?.dataset.key;
+    if (key) { show(key, ""); address(); }
+  });
+  document.querySelector("nav").addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    show(keys[(keys.indexOf(active) + step + keys.length) % keys.length], "");
+    document.getElementById(`tab-${active}`).focus();
+    address();
+  });
+  addEventListener("message", (e) => {
+    const key = keys.find((k) => frames[k]?.contentWindow === e.source);
+    if (!key || typeof e.data?.reportHash !== "string") return;
+    places[key] = /^[\w-]*$/.test(e.data.reportHash) ? e.data.reportHash : "";
+    if (key === active) address();
+  });
+  addEventListener("hashchange", () => {
+    const [key, place] = parse();
+    if (key !== active || (place && place !== places[key])) show(key, place);
+  });
+  show(...parse());
+}
+</script>
+</body>
+</html>
