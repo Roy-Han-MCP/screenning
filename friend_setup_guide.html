@@ -6,524 +6,146 @@
 <title>기업 분석 HTML 리포트 따라하기 가이드</title>
 <meta name="description" content="컴퓨터가 익숙하지 않아도 OpenDART 기반 기업 분석 HTML 리포트를 처음부터 끝까지 직접 만들 수 있는 단계별 가이드. ego-browser / CDP 기반 AI 도우미와 함께 진행할 수 있도록 구조화되어 있습니다.">
 <style>
+  @import url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css");
   :root {
-    --bg: #f6f7f9;
-    --surface: #ffffff;
-    --surface-2: #f0f3f7;
-    --text: #18202c;
-    --muted: #5b6678;
-    --border: #d9e0e8;
-    --accent: #2563eb;
-    --accent-soft: #e8f0fe;
-    --accent-text: #1d4ed8;
-    --ok: #15803d;
-    --ok-soft: #e6f6ec;
-    --warn: #b45309;
-    --warn-soft: #fef3c7;
-    --danger: #b91c1c;
-    --danger-soft: #fee2e2;
-    --code-bg: #111827;
-    --code-text: #e5e7eb;
-    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
-    --radius: 14px;
+    --ink: #26324a; --muted: #56627a; --paper: #fffdf3; --cream: #f4edd4; --line: #26324a;
+    --grass: #8fcf74; --grass-2: #7fc065; --sky: #a9dcf5; --blue: #2866c7; --blue-soft: #e2edfb;
+    --ok: #22753f; --ok-soft: #e2f4dc; --warn: #8a5200; --warn-soft: #fdeec2;
+    --danger: #b3261e; --danger-soft: #fde3dc; --gold: #f5c542;
+    --pixel: "Galmuri11", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --body: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", system-ui, sans-serif;
   }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f141c;
-      --surface: #171f2b;
-      --surface-2: #202a3a;
-      --text: #edf2f7;
-      --muted: #9aa7b8;
-      --border: #2c384b;
-      --accent: #60a5fa;
-      --accent-soft: #1a2d4d;
-      --accent-text: #93c5fd;
-      --ok: #4ade80;
-      --ok-soft: #132d1f;
-      --warn: #fbbf24;
-      --warn-soft: #33270d;
-      --danger: #f87171;
-      --danger-soft: #361818;
-      --code-bg: #0a0e14;
-      --code-text: #e5e7eb;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-  }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; color: var(--ink); font: 16px/1.7 var(--body); word-break: keep-all;
+    overflow-wrap: anywhere; background-color: var(--grass);
+    background-image: conic-gradient(var(--grass-2) 25%, transparent 0 50%, var(--grass-2) 0 75%, transparent 0);
+    background-size: 48px 48px;
   }
+  a { color: var(--blue); }
+  h1, h2, .brand, .step-kicker, .step-time, .btn, .sidebar-title, .nav-link, .progress-label,
+  .speaker, .callout strong:first-child, .stop, .toast, summary, .check-label { font-family: var(--pixel); }
+  h1, h2 { font-weight: 400; line-height: 1.4; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(24px, 4vw, 34px); }
+  h2 { font-size: 21px; }
+  code { background: var(--cream); padding: 1px 5px; font-size: .92em; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .sprite { display: inline-block; line-height: 0; }
+  .sprite svg { display: block; width: 100%; height: auto; }
 
-  /* Top Progress Bar */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--ink); color: #fff; }
   .topbar-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
+    max-width: 1180px; margin: auto; padding: 10px 20px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 10px 18px;
   }
-  .brand {
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .progress-wrap {
-    flex: 1;
-    min-width: 180px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .progress-track {
-    flex: 1;
-    height: 8px;
-    background: var(--surface-2);
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--accent);
-    transition: width 0.25s ease;
-  }
-  .progress-label {
-    font-size: 13px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .top-actions {
-    display: flex;
-    gap: 8px;
-  }
-
-  /* Layout */
-  .layout {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 28px 20px 80px;
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-  }
-  @media (max-width: 920px) {
-    .layout {
-      grid-template-columns: 1fr;
-    }
-    .sidebar {
-      position: static !important;
-    }
-  }
-
-  /* Sidebar */
-  .sidebar {
-    position: sticky;
-    top: 76px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    box-shadow: var(--shadow);
-  }
-  .sidebar-title {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin: 0 0 10px;
-  }
-  .nav-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 10px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 13.5px;
-    transition: background 0.15s ease;
-  }
-  .nav-link:hover {
-    background: var(--surface-2);
-  }
-  .nav-link.is-done {
-    color: var(--ok);
-  }
-  .nav-badge {
-    width: 22px;
-    height: 22px;
-    flex: 0 0 22px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .nav-link.is-done .nav-badge {
-    background: var(--ok-soft);
-    border-color: var(--ok);
-    color: var(--ok);
-  }
-  .sidebar-note {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* Main Content */
-  .hero {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px;
-    box-shadow: var(--shadow);
-    margin-bottom: 22px;
-  }
-  .eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent-text);
-    background: var(--accent-soft);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-  }
-  h1 {
-    margin: 0 0 10px;
-    font-size: clamp(24px, 3.2vw, 32px);
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-  .lead {
-    margin: 0 0 18px;
-    color: var(--muted);
-    font-size: 15.5px;
-  }
-  .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .meta-pill {
-    font-size: 13px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 10px;
-  }
-
-  /* Flow Diagram */
-  .flow-box {
-    margin-top: 18px;
-    padding: 16px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow-x: auto;
-  }
-  .flow-steps {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 560px;
-  }
-  main { min-width: 0; }
-  main a { color: var(--accent-text); }
-  .flow-node {
-    flex: 1;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 10px;
-    text-align: center;
-    font-size: 12.5px;
-  }
-  .flow-node strong {
-    display: block;
-    font-size: 13px;
-    margin-bottom: 2px;
-  }
-  .flow-arrow {
-    color: var(--muted);
-    font-weight: 700;
-    font-size: 16px;
-  }
-
-  /* AI Assistant Box */
-  .ai-card {
-    background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
-    border-radius: var(--radius);
-    padding: 20px 22px;
-    margin-bottom: 22px;
-  }
-  .ai-card h2 {
-    margin: 0 0 8px;
-    font-size: 17px;
-    color: var(--accent-text);
-  }
-  .ai-card p {
-    margin: 0 0 12px;
-    font-size: 14px;
-  }
-
-  /* Step Card */
-  .step-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 26px;
-    box-shadow: var(--shadow);
-    margin-bottom: 20px;
-    scroll-margin-top: 84px;
-  }
-  .step-card.is-done {
-    border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
-  }
-  .step-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .step-kicker {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent-text);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-  .step-card h2 {
-    margin: 4px 0 0;
-    font-size: 21px;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-  }
-  .step-time {
-    font-size: 12.5px;
-    color: var(--muted);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .step-summary {
-    margin: 0 0 14px;
-    font-size: 15px;
-  }
-
-  .action-list {
-    margin: 0 0 16px;
-    padding-left: 20px;
-  }
-  .action-list li {
-    margin-bottom: 8px;
-  }
-
-  /* Callouts */
-  .callout {
-    border-radius: 11px;
-    padding: 13px 15px;
-    margin: 14px 0;
-    font-size: 13.8px;
-    border: 1px solid transparent;
-  }
-  .callout strong { display: block; margin-bottom: 3px; }
-  .callout-ok {
-    background: var(--ok-soft);
-    border-color: color-mix(in srgb, var(--ok) 35%, transparent);
-  }
-  .callout-ok strong { color: var(--ok); }
-  .callout-warn {
-    background: var(--warn-soft);
-    border-color: color-mix(in srgb, var(--warn) 35%, transparent);
-  }
-  .callout-warn strong { color: var(--warn); }
-  .callout-danger {
-    background: var(--danger-soft);
-    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
-  }
-  .callout-danger strong { color: var(--danger); }
-
-  /* Code / Prompt Blocks */
-  .block-wrap {
-    margin: 12px 0 16px;
-    border-radius: 11px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .block-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 7px 12px;
-    background: var(--surface-2);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .block-prompt {
-    margin: 0;
-    padding: 13px 14px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 13.5px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    border-top: 1px solid var(--border);
-  }
-
-  /* Buttons */
+  .progress-wrap { flex: 1 1 240px; display: flex; align-items: center; gap: 10px; }
+  .progress-wrap::before { content: "EXP"; font-family: var(--pixel); color: var(--gold); }
+  .progress-track { flex: 1; height: 14px; background: #111a2b; border: 2px solid #fff; }
+  .progress-fill { height: 100%; width: 0; background: #59c3f2; transition: width .4s steps(8); }
+  .progress-label { font-size: 13px; white-space: nowrap; }
+  .top-actions { display: flex; gap: 8px; }
   .btn {
-    appearance: none;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 8px;
-    padding: 6px 11px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
+    border: 2px solid var(--line); background: var(--paper); color: var(--ink); padding: 6px 12px;
+    font-size: 13px; cursor: pointer; box-shadow: 0 3px 0 var(--line); white-space: nowrap;
   }
-  .btn:hover { background: var(--surface-2); }
-  .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .btn-primary:hover { filter: brightness(0.95); }
-  .btn-copied {
-    background: var(--ok-soft) !important;
-    border-color: var(--ok) !important;
-    color: var(--ok) !important;
-  }
+  .btn:hover { background: var(--warn-soft); }
+  .btn:active { transform: translateY(3px); box-shadow: none; }
+  .btn-primary { background: var(--gold); }
+  .btn.btn-copied { background: var(--ok-soft); color: var(--ok); }
+  .topbar .btn { box-shadow: none; }
 
-  /* Check Row */
-  .check-footer {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+  .layout {
+    max-width: 1180px; margin: auto; padding: 26px 20px 80px; display: grid;
+    grid-template-columns: 236px minmax(0, 1fr); gap: 26px; align-items: start;
   }
-  .check-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 600;
-    font-size: 14.5px;
-    cursor: pointer;
-    user-select: none;
+  main { min-width: 0; display: grid; gap: 26px; }
+  .sidebar, .step-card, .hero {
+    background: var(--paper); border: 4px solid var(--line); border-radius: 10px;
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 5px #9fb3d1, 0 5px 0 rgba(38, 50, 74, .3);
   }
-  .check-label input[type="checkbox"] {
-    width: 19px;
-    height: 19px;
-    accent-color: var(--ok);
-    cursor: pointer;
+  .sidebar { position: sticky; top: 84px; padding: 18px 16px; }
+  .sidebar-title { margin: 0 0 8px; }
+  .nav-list { list-style: none; margin: 0; padding: 0; }
+  .nav-link {
+    display: flex; align-items: center; gap: 9px; padding: 7px 5px; color: var(--ink);
+    text-decoration: none; font-size: 14px;
   }
+  .nav-link:hover { background: var(--blue-soft); }
+  .nav-badge { width: 22px; text-align: center; color: var(--muted); }
+  .nav-link.is-done .nav-badge { background: var(--gold); color: var(--ink); }
+  .sidebar-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
-  /* Table */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0 16px;
-    font-size: 13.5px;
+  .hero { overflow: hidden; }
+  .scene {
+    position: relative; height: 270px; border-bottom: 4px solid var(--line);
+    background: linear-gradient(var(--sky) 0 50%, #68b356 50% 54%, #8fd071 54% 76%, #e8d39a 76%);
   }
-  th, td {
-    text-align: left;
-    padding: 9px 11px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
+  .scene .sprite { position: absolute; }
+  .hero-body { padding: 24px 28px 28px; }
+  .hero-body > p { max-width: 62ch; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .route { display: grid; grid-template-columns: repeat(7, 1fr); margin: 24px 0 0; padding: 0; list-style: none; }
+  .route li { position: relative; }
+  .route li + li::before {
+    content: ""; position: absolute; top: 24px; right: calc(50% + 28px); left: calc(-50% + 28px);
+    border-top: 4px dotted #b79c57;
   }
-  th {
-    background: var(--surface-2);
-    font-weight: 700;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
+  .stop { display: grid; justify-items: center; gap: 6px; color: var(--ink); text-decoration: none; font-size: 12px; text-align: center; }
+  .stop .sprite { width: 48px; filter: grayscale(1) opacity(.45); }
+  .stop.is-done .sprite { filter: none; }
+  .stop:hover { text-decoration: underline; }
 
-  /* Accordion */
-  details {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    background: var(--surface);
-  }
-  summary {
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 14.5px;
-  }
-  details p, details ul {
-    margin: 10px 0 0;
-    font-size: 13.8px;
-    color: var(--muted);
-  }
-
-
+  .step-card { padding: 26px 28px; }
+  .step-card.is-done { background: #f7fbe9; }
+  .step-header { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+  .step-kicker { color: var(--blue); font-size: 14px; }
+  .step-time { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .talk { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: end; margin-bottom: 20px; }
+  .talk .sprite { width: 84px; }
+  .bubble { position: relative; border: 3px solid var(--line); border-radius: 8px; background: #fff; padding: 12px 34px 14px 18px; }
+  .bubble p { margin: 0; }
+  .bubble::after { content: "▼"; position: absolute; right: 12px; bottom: 5px; color: var(--danger); font-size: 12px; animation: blink 1s steps(2) infinite; }
+  .speaker { color: var(--blue); font-size: 14px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .action-list { padding-left: 24px; }
+  .action-list li { margin: 7px 0; }
+  .block-wrap { margin: 16px 0; border: 3px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .block-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px 11px; background: var(--blue-soft); font-weight: 700; font-size: 14px; }
+  .block-prompt { margin: 0; padding: 15px 16px; background: #fff; font: 14.5px/1.7 var(--body); white-space: pre-wrap; }
+  .callout { margin: 16px 0; padding: 12px 16px; background: var(--ok-soft); }
+  .callout > strong:first-child { display: block; color: var(--ok); }
+  .callout-warn { background: var(--warn-soft); } .callout-warn > strong:first-child { color: var(--warn); }
+  .callout-danger { background: var(--danger-soft); } .callout-danger > strong:first-child { color: var(--danger); }
+  .check-footer { padding-top: 4px; }
+  .check-label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+  .check-label input { width: 22px; height: 22px; accent-color: var(--ok); }
+  .party { list-style: none; margin: 0; padding: 0; }
+  .party li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px 0; border-top: 2px dotted #b9c3d3; }
+  .party li:first-child { border: 0; }
+  .party p { margin: 0; }
+  .party small { color: var(--muted); font-size: 13px; }
+  details { border-top: 2px dotted #b9c3d3; padding: 12px 0; }
+  summary { cursor: pointer; }
   .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #111827;
-    color: #fff;
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 100;
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: var(--paper); border: 4px solid var(--line); border-radius: 8px; padding: 12px 20px; transition: .2s; z-index: 9;
+    max-width: calc(100vw - 32px);
   }
-  .toast.show { opacity: 1; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 60px; }
+    .sidebar { display: none; }
+    .topbar { position: static; }
+    .step-card, .hero-body { padding: 20px 18px; }
+    .scene { height: 200px; }
+    .scene .far { display: none; }
+    .route { grid-template-columns: repeat(4, 1fr); row-gap: 14px; }
+    .route li + li::before { display: none; }
+    .talk { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; } .talk .sprite { width: 58px; }
+    .step-header { flex-direction: column; gap: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -546,7 +168,7 @@
 
 <div class="layout">
   <aside class="sidebar" aria-label="단계 목차">
-    <p class="sidebar-title">진행 단계</p>
+    <p class="sidebar-title">모험 지도</p>
     <ul class="nav-list" id="navList">
       <li><a class="nav-link" href="#step-0" data-nav="0"><span class="nav-badge">0</span>AI 앱 준비</a></li>
       <li><a class="nav-link" href="#step-1" data-nav="1"><span class="nav-badge">1</span>프로젝트·도구 설치</a></li>
@@ -555,7 +177,7 @@
       <li><a class="nav-link" href="#step-4" data-nav="4"><span class="nav-badge">4</span>분석할 기업 정하기</a></li>
       <li><a class="nav-link" href="#step-5" data-nav="5"><span class="nav-badge">5</span>자료 수집</a></li>
       <li><a class="nav-link" href="#step-6" data-nav="6"><span class="nav-badge">6</span>리포트 완성</a></li>
-      <li><a class="nav-link" href="#tools"><span class="nav-badge">i</span>설치되는 도구</a></li>
+      <li><a class="nav-link" href="#tools"><span class="nav-badge">i</span>동료 도감</a></li>
       <li><a class="nav-link" href="#more"><span class="nav-badge">+</span>더 해보기</a></li>
       <li><a class="nav-link" href="#faq"><span class="nav-badge">?</span>막힐 때</a></li>
     </ul>
@@ -565,30 +187,36 @@
     </div>
   </aside>
 
-  <main id="guide-main" data-guide-version="2.0">
+  <main id="guide-main" data-guide-version="3.0">
     <!-- Hero -->
     <section class="hero">
-      <span class="eyebrow">초보자용 · 프롬프트만 붙여넣기</span>
-      <h1>내가 원하는 기업들로<br>분석 HTML 리포트 직접 만들기</h1>
-      <p class="lead">
-        각 단계의 <strong>프롬프트를 복사해 AI에게 붙여넣으면</strong> AI가 설치, 자료 수집, 리포트 제작을 합니다.
-        직접 하는 일은 AI 앱 설치, OpenDART 가입과 인증키 입력, ego lite 첫 설정입니다.
-      </p>
-      <div class="meta-row">
-        <span class="meta-pill">Mac · Windows</span>
-        <span class="meta-pill">필요 계정: AI 앱, OpenDART(무료)</span>
-        <span class="meta-pill">최종 결과: <code>.html</code> 파일 하나</span>
+      <div class="scene">
+        <span class="sprite" data-sprite="cloud" style="left:9%;top:22px;width:88px"></span>
+        <span class="sprite" data-sprite="cloud" style="right:14%;top:44px;width:66px"></span>
+        <span class="sprite far" data-sprite="lab" style="left:5%;bottom:62px;width:190px"></span>
+        <span class="sprite far" data-sprite="tree" style="right:3%;bottom:70px;width:92px"></span>
+        <span class="sprite far" data-sprite="tree" style="right:16%;bottom:92px;width:72px"></span>
+        <span class="sprite" data-sprite="prof" style="left:calc(50% - 96px);bottom:22px;width:84px"></span>
+        <span class="sprite" data-sprite="hero" style="left:calc(50% + 28px);bottom:20px;width:84px"></span>
+        <span class="sprite far" data-sprite="report" style="left:calc(50% + 124px);bottom:18px;width:56px"></span>
       </div>
-      <div class="flow-box" aria-label="진행 방법">
-        <div class="flow-steps">
-          <div class="flow-node"><strong>1. 복사</strong>단계 프롬프트</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node"><strong>2. 붙여넣기</strong>AI 대화창</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node"><strong>3. 확인</strong>성공 기준과 비교</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node"><strong>4. 체크</strong>다음 단계로</div>
-        </div>
+      <div class="hero-body">
+        <h1>기업 분석의 세계에 온 걸 환영한다!</h1>
+        <p>
+          나는 <strong>공시 박사</strong>란다. 이 세계에는 수많은 상장기업이 살고 있지. 단계마다
+          <strong>프롬프트를 복사해 AI에게 붙여넣으면</strong> AI가 설치, 자료 수집, 리포트 제작을 한단다.
+          네가 직접 할 일은 AI 앱 설치, OpenDART 가입과 인증키 입력, ego lite 첫 설정이야.
+        </p>
+        <p class="meta">Mac · Windows / 필요 계정: AI 앱, OpenDART(무료) / 보상: 내 기업 분석 <code>.html</code> 리포트</p>
+        <ol class="route" aria-label="모험 지도">
+          <li><a class="stop" href="#step-0" data-nav="0"><span class="sprite" data-sprite="badge"></span><span>0. AI 앱</span></a></li>
+          <li><a class="stop" href="#step-1" data-nav="1"><span class="sprite" data-sprite="badge"></span><span>1. 도구 설치</span></a></li>
+          <li><a class="stop" href="#step-2" data-nav="2"><span class="sprite" data-sprite="badge"></span><span>2. ego-browser</span></a></li>
+          <li><a class="stop" href="#step-3" data-nav="3"><span class="sprite" data-sprite="badge"></span><span>3. 인증키</span></a></li>
+          <li><a class="stop" href="#step-4" data-nav="4"><span class="sprite" data-sprite="badge"></span><span>4. 기업 선택</span></a></li>
+          <li><a class="stop" href="#step-5" data-nav="5"><span class="sprite" data-sprite="badge"></span><span>5. 자료 수집</span></a></li>
+          <li><a class="stop" href="#step-6" data-nav="6"><span class="sprite" data-sprite="badge"></span><span>6. 리포트</span></a></li>
+        </ol>
       </div>
     </section>
 
@@ -603,7 +231,10 @@
         </div>
         <span class="step-time">약 10분</span>
       </div>
-      <p class="step-summary">명령을 대신 실행해 줄 AI 앱이 필요합니다. 웹사이트 채팅창이 아니라 <strong>내 컴퓨터의 폴더를 여는 앱</strong>이어야 합니다.</p>
+      <div class="talk">
+        <span class="sprite" data-sprite="prof"></span>
+        <div class="bubble"><span class="speaker">공시 박사</span><p>오, 새로운 분석가가 왔구나! 모험에는 명령을 대신 실행해 줄 <strong>AI 앱</strong>이 필요하단다. 웹사이트 채팅창이 아니라 <strong>내 컴퓨터의 폴더를 여는 앱</strong>이어야 해.</p></div>
+      </div>
       <ol class="action-list">
         <li><strong>Claude 데스크톱 앱</strong>(<a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>)의 Code 탭이나 <strong>Codex</strong>(<a href="https://openai.com/codex" target="_blank" rel="noopener">openai.com/codex</a>) 중 쓰는 것을 설치하고 로그인합니다.</li>
         <li>바탕화면이나 문서 폴더에 <code>company-report</code>라는 빈 폴더를 만듭니다.</li>
@@ -628,7 +259,7 @@
 - API 키나 비밀번호는 채팅으로 묻지 마.</pre>
       </div>
       <div class="callout callout-ok">
-        <strong>이렇게 보이면 성공</strong>
+        <strong>클리어 조건</strong>
         AI가 <code>company-report</code> 폴더 위치와 내 운영체제를 정확히 답합니다.
       </div>
       <div class="check-footer">
@@ -650,7 +281,10 @@
         </div>
         <span class="step-time">약 10~20분</span>
       </div>
-      <p class="step-summary">리포트 프로그램, 수출입 조회 CLI, AI용 스킬까지 GitHub에서 받아 한꺼번에 설치합니다.</p>
+      <div class="talk">
+        <span class="sprite" data-sprite="prof"></span>
+        <div class="bubble"><span class="speaker">공시 박사</span><p>이제 동료를 맞이할 시간이야! 리포트 프로그램, 수출입 조회 CLI, AI용 스킬을 GitHub에서 한꺼번에 데려올 수 있단다.</p></div>
+      </div>
       <div class="block-wrap">
         <div class="block-head">
           <span>AI에게 붙여넣기</span>
@@ -670,7 +304,7 @@ OpenDART 인증키는 아직 없으니 그 항목만 "필요"로 나오는 게 �
         <li>설치가 끝나면 <strong>같은 폴더에서 새 대화</strong>를 한 번 엽니다. 그래야 방금 설치한 스킬을 AI가 자동으로 불러옵니다.</li>
       </ol>
       <div class="callout callout-ok">
-        <strong>이렇게 보이면 성공</strong>
+        <strong>클리어 조건</strong>
         점검 결과에서 <strong>OpenDART 인증키</strong>만 “필요”이고 나머지 필수 항목은 “정상”입니다. “선택” 항목은 없어도 됩니다.
       </div>
       <div class="check-footer">
@@ -692,7 +326,10 @@ OpenDART 인증키는 아직 없으니 그 항목만 "필요"로 나오는 게 �
         </div>
         <span class="step-time">약 5분</span>
       </div>
-      <p class="step-summary">AI가 웹페이지를 열고 완성된 리포트를 눈으로 확인할 때 쓰는 도구입니다. <strong>ego lite</strong> 앱을 설치하면 함께 들어옵니다.</p>
+      <div class="talk">
+        <span class="sprite" data-sprite="prof"></span>
+        <div class="bubble"><span class="speaker">공시 박사</span><p>앗, 야생의 웹페이지가 나타났다! 이럴 때는 <strong>ego-browser</strong>가 도와주지. <strong>ego lite</strong> 앱을 설치하면 AI가 웹페이지를 열고 리포트도 눈으로 확인한단다.</p></div>
+      </div>
       <div class="block-wrap">
         <div class="block-head">
           <span>AI에게 붙여넣기</span>
@@ -712,7 +349,7 @@ OpenDART 인증키는 아직 없으니 그 항목만 "필요"로 나오는 게 �
         리포트를 만드는 데 꼭 필요하지는 않습니다. 없으면 AI 앱의 내장 브라우저나 평소 쓰는 브라우저로 확인합니다.
       </div>
       <div class="callout callout-ok">
-        <strong>이렇게 보이면 성공</strong>
+        <strong>클리어 조건</strong>
         ego lite 창에 OpenDART 사이트가 열리고 AI가 페이지 제목을 답합니다.
       </div>
       <div class="check-footer">
@@ -734,7 +371,10 @@ OpenDART 인증키는 아직 없으니 그 항목만 "필요"로 나오는 게 �
         </div>
         <span class="step-time">약 5~10분</span>
       </div>
-      <p class="step-summary">공시와 재무 자료는 금융감독원 <strong>OpenDART</strong>에서 받습니다. 무료이며 <strong>본인 키</strong>를 써야 합니다.</p>
+      <div class="talk">
+        <span class="sprite" data-sprite="prof"></span>
+        <div class="bubble"><span class="speaker">공시 박사</span><p>공시와 재무 자료는 금융감독원 <strong>OpenDART</strong>에 잠들어 있어. 문을 열려면 무료로 받는 <strong>너만의 열쇠</strong>가 필요하단다.</p></div>
+      </div>
       <div class="block-wrap">
         <div class="block-head">
           <span>AI에게 붙여넣기</span>
@@ -754,7 +394,7 @@ OpenDART 인증키는 아직 없으니 그 항목만 "필요"로 나오는 게 �
         카카오톡, 이메일, GitHub, AI 채팅창에 붙여넣지 마세요. 내 컴퓨터의 <code>.env</code> 파일에만 넣습니다. 실수로 채팅에 붙여넣었다면 OpenDART에서 키를 새로 발급받으세요.
       </div>
       <div class="callout callout-ok">
-        <strong>이렇게 보이면 성공</strong>
+        <strong>클리어 조건</strong>
         점검 결과에 <strong>정상 OpenDART 인증키 - 인증 성공</strong>이 나옵니다.
       </div>
       <div class="check-footer">
@@ -776,7 +416,10 @@ OpenDART 인증키는 아직 없으니 그 항목만 "필요"로 나오는 게 �
         </div>
         <span class="step-time">약 5분</span>
       </div>
-      <p class="step-summary">회사 이름만 알려 주면 AI가 종목코드를 찾아 설정합니다. 처음에는 <strong>3~5개</strong>로 끝까지 만들어 보세요.</p>
+      <div class="talk">
+        <span class="sprite" data-sprite="prof"></span>
+        <div class="bubble"><span class="speaker">공시 박사</span><p>자, 어떤 기업을 조사해 볼까? 회사 이름만 말하면 AI가 종목코드를 찾아 준단다. 처음에는 <strong>3~5개</strong>로 끝까지 가 보자!</p></div>
+      </div>
       <ol class="action-list">
         <li>프롬프트를 붙여넣은 뒤 <strong>첫 줄의 회사 이름</strong>과 제목만 원하는 것으로 바꿔 보냅니다.</li>
       </ol>
@@ -794,7 +437,7 @@ company-report 스킬을 읽고 report.config.json을 설정해줘.
 3. 내가 맞다고 하면 저장하고, 저장된 내용을 쉬운 말로 알려줘.</pre>
       </div>
       <div class="callout callout-ok">
-        <strong>이렇게 보이면 성공</strong>
+        <strong>클리어 조건</strong>
         회사 이름과 종목코드가 맞고, 어느 해 몇 분기 기준인지 AI가 알려줍니다.
       </div>
       <div class="check-footer">
@@ -816,7 +459,10 @@ company-report 스킬을 읽고 report.config.json을 설정해줘.
         </div>
         <span class="step-time">3개 기업 약 5~15분</span>
       </div>
-      <p class="step-summary">공시, 재무제표, 주가를 받고 정기보고서에서 제품별 매출을 정리합니다. 제품별 매출은 AI가 표를 읽어 채우므로 가장 오래 걸립니다.</p>
+      <div class="talk">
+        <span class="sprite" data-sprite="prof"></span>
+        <div class="bubble"><span class="speaker">공시 박사</span><p>탐험 시작이다! AI가 공시, 재무제표, 주가를 모으고 제품별 매출도 정리할 거야. 표를 하나하나 읽느라 여기가 가장 오래 걸린단다.</p></div>
+      </div>
       <div class="block-wrap">
         <div class="block-head">
           <span>AI에게 붙여넣기</span>
@@ -831,7 +477,7 @@ company-report 스킬을 읽고 report.config.json을 설정해줘.
 5. 회사별로 제품별 매출 합계가 맞는지, 비워 둔 항목은 무엇인지 표로 알려줘.</pre>
       </div>
       <div class="callout callout-ok">
-        <strong>이렇게 보이면 성공</strong>
+        <strong>클리어 조건</strong>
         모든 회사가 수집되고, 회사별 제품 매출 합계 확인 결과가 표로 나옵니다.
       </div>
       <div class="check-footer">
@@ -853,7 +499,10 @@ company-report 스킬을 읽고 report.config.json을 설정해줘.
         </div>
         <span class="step-time">약 5분</span>
       </div>
-      <p class="step-summary">모은 자료를 HTML 파일 하나로 묶고 숫자와 화면을 확인합니다.</p>
+      <div class="talk">
+        <span class="sprite" data-sprite="prof"></span>
+        <div class="bubble"><span class="speaker">공시 박사</span><p>드디어 마지막 관문이구나! 모은 자료를 HTML 파일 하나로 묶고, 숫자와 화면이 맞는지 확인하자.</p></div>
+      </div>
       <div class="block-wrap">
         <div class="block-head">
           <span>AI에게 붙여넣기</span>
@@ -867,7 +516,7 @@ company-report 스킬을 읽고 report.config.json을 설정해줘.
 4. 확인한 결과와 빠진 자료를 알려주고, 완성된 파일이 있는 폴더를 열어줘.</pre>
       </div>
       <div class="callout callout-ok">
-        <strong>이렇게 보이면 성공</strong>
+        <strong>클리어 조건</strong>
         <code>output/report.html</code>을 열면 회사 목록이 나오고, 회사를 누르면 차트와 실적이 보입니다. 인터넷 없이도 열립니다.
       </div>
       <div class="check-footer">
@@ -881,20 +530,16 @@ company-report 스킬을 읽고 report.config.json을 설정해줘.
     <section class="step-card" id="tools">
       <div class="step-header">
         <div>
-          <div class="step-kicker">설치 목록</div>
-          <h2>설치되는 도구</h2>
+          <div class="step-kicker">동료 도감</div>
+          <h2>함께 떠나는 동료들</h2>
         </div>
       </div>
-      <table>
-        <thead><tr><th>이름</th><th>출처</th><th>하는 일</th><th>설치</th></tr></thead>
-        <tbody>
-          <tr><td><strong>company-report 스킬</strong></td><td>직접 제작</td><td>AI가 수집, 제품 매출 정리, 빌드, 확인 순서를 따르게 합니다.</td><td>Step 1</td></tr>
-          <tr><td><strong>Korea Trade CLI + 스킬</strong></td><td>직접 제작</td><td>관세청 수출입 통계, HS 품목코드, OpenDART 공시를 조회합니다.</td><td>Step 1</td></tr>
-          <tr><td><strong>리포트 프로그램</strong></td><td>직접 제작</td><td>공시·재무·주가 수집과 HTML 화면입니다.</td><td>Step 1</td></tr>
-          <tr><td><strong>ego-browser</strong></td><td>외부 도구</td><td>AI가 브라우저를 조작합니다. 공식 사이트에서 받습니다.</td><td>Step 2</td></tr>
-          <tr><td><strong>Python · Node.js</strong></td><td>외부 도구</td><td>위 프로그램을 실행합니다. 없을 때만 설치합니다.</td><td>Step 1</td></tr>
-        </tbody>
-      </table>
+      <ul class="party">
+        <li><span class="sprite" data-sprite="report"></span><div><strong>company-report 스킬</strong> <small>직접 제작 · Step 1</small><p>수집, 제품 매출 정리, 빌드, 확인 순서를 AI에게 알려 줍니다.</p></div></li>
+        <li><span class="sprite" data-sprite="trade"></span><div><strong>Korea Trade CLI + 스킬</strong> <small>직접 제작 · Step 1</small><p>관세청 수출입 통계, HS 품목코드, OpenDART 공시를 조회합니다.</p></div></li>
+        <li><span class="sprite" data-sprite="engine"></span><div><strong>리포트 프로그램</strong> <small>직접 제작 · Step 1</small><p>공시·재무·주가를 모아 HTML 화면으로 만듭니다. Python과 Node.js로 움직이며, 없을 때만 설치합니다.</p></div></li>
+        <li><span class="sprite" data-sprite="ego"></span><div><strong>ego-browser</strong> <small>외부 도구 · Step 2</small><p>AI가 브라우저를 조작합니다. 공식 사이트에서 받습니다.</p></div></li>
+      </ul>
       <p>이 리포트는 MCP 서버를 쓰지 않으므로 따로 연결할 MCP는 없습니다.</p>
     </section>
 
@@ -902,7 +547,7 @@ company-report 스킬을 읽고 report.config.json을 설정해줘.
       <div class="step-header">
         <div>
           <div class="step-kicker">완성한 뒤</div>
-          <h2>더 해보기</h2>
+          <h2>모험은 계속된다</h2>
         </div>
       </div>
       <div class="block-wrap">
@@ -945,7 +590,7 @@ report_app/src의 화면 파일만 수정하고, 다시 만든 뒤 브라우저�
       <div class="step-header">
         <div>
           <div class="step-kicker">막힐 때</div>
-          <h2>이 프롬프트를 붙여넣으세요</h2>
+          <h2>앗! 오류가 나타났다!</h2>
         </div>
       </div>
       <div class="block-wrap">
@@ -996,6 +641,31 @@ report_app/src의 화면 파일만 수정하고, 다시 만든 뒤 브라우저�
   const STORAGE_KEY = "dart_report_friend_guide_v2";
   const TOTAL_STEPS = 7; // 0..6
 
+  // 직접 그린 도트 그림. 왼쪽 절반만 적고 좌우로 뒤집어 그린다.
+  const COLORS = {
+    k: "#26324a", s: "#f7cfa6", h: "#c9ced8", w: "#ffffff", r: "#d9483b", b: "#8a5a34", n: "#4b5b7c", c: "#bfe6f5",
+    e: "#26324a", y: "#f5c542", o: "#e09a28", u: "#4b8fe0", p: "#f29aa0", g: "#4fa34a", G: "#7cc864", v: "#9a7be0", t: "#2f9c95",
+  };
+  const SPRITES = {
+    prof: [".....kkk", "...kkhhh", "..khhhhh", ".khhhhhh", ".khhssss", ".khsssss", ".kskkkks", ".kskcekk", ".kskkkks", "..ksssss", "..ksshhh", "...kssss", "..kkkkss", ".kwwwkrr", "kwwwwwkr", "kwkwwwkr", "kwkwwwkr", "kwkwwwkk", "kskwwwkn", ".kkwwwkn", "..kkkkkn", "...knnnk", "...kkkkk"],
+    hero: ["......kk", "......kw", "....kkyy", "...kyyyy", "..kyyyyy", "..kooooo", "..kbssss", "..kbsess", "..kssess", "..kpssss", "...kssss", "...kkkkk", "..kuuuuu", ".kuuuuuw", ".kukuuuw", ".kskuuuu", "..kknnnn", "...knnnk", "...kbbbk", "...kkkkk"],
+    report: ["..kk....", ".kwwk...", ".kwwwkkk", ".kwwwwww", "kwwwwwww", "kwwkkwww", "kwwkkwww", "kppwwwwk", "kwwwwwww", "kwwuwgwr", "kwwuwgwr", ".kwwwwww", "..kwwkkk", "..kkk..."],
+    trade: ["...kkkkk", "...krrry", "...krrry", "..kkkkkk", ".kuuuuuu", "kuuuuuuu", "kuukkuuu", "kuukkuuu", "kupuuuuu", "kkcccccc", "kukccccc", ".kkccccc", "...kkkkk"],
+    ego: ["..k.....", ".kvk....", ".kvvkkkk", ".kvvvvvv", "kvkkkkkk", "kvkccccc", "kvkckkcc", "kvkckkcc", "kvkccccp", "kvkkkkkk", ".kvvvvvv", ".kvvvkkk", "..kkk..."],
+    engine: ["....kkkk", "...kGGGG", "..kGGGGG", ".kGGkkGG", "kkGGkkGG", "kgGGGGGG", "kgGpGGGk", ".kkGGGGG", "..kgGyyy", "..kgGyyy", "..kgGGGG", "..kggkkk", "..kkk..."],
+    badge: ["....kkkk", "..kkyyyy", ".kyyywww", ".kyywyyy", "kyywyyyo", "kyyyyyoo", "kyyyyyoo", "kyyyyyyo", ".kyyyyyy", ".koyyyyy", "..kkoooo", "....kkkk"],
+    tree: [".....kkk", "...kkGGG", "..kGGgGG", ".kGGGGGg", ".kGgGGGG", "kGGGGgGG", "kGgGGGGG", ".kkggggG", "...kkkgg", ".....kbb", ".....kbb", ".....kkk"],
+    lab: ["....kkkkkkkk", "...ktttttttt", "..kttttttttt", ".ktttttttttt", "kkkkkkkkkkkk", ".kwwwwwwwwww", ".kwkkkkwwwww", ".kwkcckwwkkk", ".kwkcckwwkbb", ".kwkkkkwwkbb", ".kwwwwwwwkby", ".kwwwwwwwkbb", ".kkkkkkkkkkk"],
+    cloud: ["....wwww", "..wwwwww", "wwwwwwww", ".ccccccc"],
+  };
+  document.querySelectorAll("[data-sprite]").forEach((el) => {
+    const rows = SPRITES[el.dataset.sprite].map((half) => half + [...half].reverse().join(""));
+    const pixels = rows.flatMap((row, y) => [...row].map((c, x) =>
+      c === "." ? "" : `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${COLORS[c]}"/>`));
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges">${pixels.join("")}</svg>`;
+  });
+
   const state = loadState();
   const checkboxes = Array.from(document.querySelectorAll("input[data-check]"));
   const progressFill = document.getElementById("progressFill");
@@ -1039,8 +709,7 @@ report_app/src의 화면 파일만 수정하고, 다시 만든 뒤 브라우저�
         card.dataset.done = String(isDone);
         card.classList.toggle("is-done", isDone);
       }
-      const nav = document.querySelector(`.nav-link[data-nav="${step}"]`);
-      if (nav) nav.classList.toggle("is-done", isDone);
+      document.querySelectorAll(`[data-nav="${step}"]`).forEach((nav) => nav.classList.toggle("is-done", isDone));
     });
 
     const pct = Math.round((doneCount / TOTAL_STEPS) * 100);
@@ -1053,6 +722,7 @@ report_app/src의 화면 파일만 수정하고, 다시 만든 뒤 브라우저�
       state.done[cb.dataset.check] = cb.checked;
       saveState();
       render();
+      if (cb.checked) showToast(checkboxes.every((c) => c.checked) ? "모든 배지를 모았다! 리포트 완성!" : `Step ${cb.dataset.check} 클리어! 배지를 얻었다!`);
     });
   });
 
