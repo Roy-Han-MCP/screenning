@@ -13,6 +13,11 @@
 | `tools/korea-trade-cli/` | 수출입 통계·OpenDART 조회 CLI |
 | `.claude/skills/` | AI가 읽는 작업 방법 두 가지 |
 
+## 섹터별 분석 예시
+
+[2026년 3분기 섹터별 기업 분석](https://roy-han-mcp.github.io/screenning/sectors/)은 `sectors/`에 있는
+HTML을 탭으로 묶은 페이지입니다. 실적은 DART 2026년 3분기보고서, 시세는 2026-12-24 종가 기준입니다.
+
 ## 직접 실행
 
 Python 3.12 이상과 Node.js LTS가 필요합니다.
