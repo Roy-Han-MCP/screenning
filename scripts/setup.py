@@ -5,6 +5,7 @@
 여러 번 실행해도 된다. 이미 있는 .env는 건드리지 않는다.
 """
 
+import io
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,8 @@ def run(*command: str, cwd: Path = ROOT) -> None:
 
 
 def main() -> None:
+    if isinstance(sys.stdout, io.TextIOWrapper):  # Windows 콘솔에서도 한글이 깨지지 않게 한다
+        sys.stdout.reconfigure(encoding="utf-8")
     if sys.version_info < (3, 12):
         raise SystemExit(f"Python 3.12 이상이 필요합니다. 지금은 {sys.version.split()[0]}입니다.")
     npm = shutil.which("npm")
