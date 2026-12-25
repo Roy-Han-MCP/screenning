@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 100
+extend-exclude = ["tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "C90", "PLR0913"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.mypy]
+python_version = "3.12"
+files = ["company_report", "scripts"]
+ignore_missing_imports = true
+explicit_package_bases = true

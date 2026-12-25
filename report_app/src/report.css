@@ -1,0 +1,197 @@
+body { margin: 0; padding: 16px; background: #eef2f7; }
+
+.equity-report {
+  --ink: #19273a; --sub: #53647a; --rule: #dfe6ef; --blue: #2451ab; --wash: #eef4ff;
+  width: min(100%, 1184px); margin: 0 auto; padding: clamp(12px,2.5vw,28px) clamp(12px,2.5vw,28px) 48px;
+  background: #f7f9fc; border-radius: 15px;
+  color: var(--ink); font-family: Inter, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+.equity-report, .equity-report * { box-sizing: border-box; }
+.equity-report h1,.equity-report h2,.equity-report h3,.equity-report p { margin: 0; }
+.equity-report h2 { font-size: 20px; letter-spacing: -.03em; line-height: 1.35; }
+.equity-report h3 { font-size: 15px; }
+.equity-report p { color: var(--sub); }
+.equity-hero { padding: clamp(22px,4vw,44px); background: #152944; color: #fff; border-radius: 15px; }
+.equity-hero p { color: #b6cdff; font-size: 13px; font-weight: 700; }
+.equity-hero h1 { color: #fff; font-size: clamp(30px,5vw,49px); line-height: 1.22; letter-spacing: -.055em; margin: 9px 0 12px; }
+.equity-hero > span { color: #d8e4f7; font-size: 13px; }
+.equity-company-link { color: var(--ink); border: 0; background: transparent; cursor: pointer; white-space: nowrap; font: inherit; }
+.equity-nav { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:12px 0; margin-bottom:14px; border-bottom:1px solid var(--rule); }
+.equity-nav button { padding:8px 13px; border:1px solid #cbd6e4; border-radius:7px; background:#fff; color:var(--ink); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.equity-nav button:disabled { opacity:.4; cursor:default; }
+.equity-nav label { flex:1 1 180px; max-width:280px; }
+.equity-nav label span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.equity-hero + #equity-panel { margin-top:17px; }
+.company-logo { display:inline-flex; flex:none; align-items:center; justify-content:center; width:68px; height:34px; padding:4px; background:#fff; border:1px solid var(--rule); border-radius:6px; }
+.company-logo b { color:var(--sub); font-size:16px; }
+.equity-company-cell { display:flex; align-items:center; gap:10px; }
+.equity-company-title { display:flex; align-items:center; gap:16px; }
+.equity-company-title .company-logo { width:112px; height:64px; padding:8px; border-radius:10px; }
+.equity-report td.equity-industry { text-align:left; white-space:normal; min-width:130px; color:var(--sub); font-size:12px; }
+.equity-report .equity-basic { margin:-8px 0 16px; font-size:13px; }
+.equity-footer p { margin-top:14px; font-size:12px; }
+.equity-report :focus-visible { outline: 2px solid #4176d5; outline-offset: 2px; }
+.equity-callout { padding: 14px 17px; margin: 0 0 21px; border-left: 3px solid #4375cb; background: var(--wash); border-radius: 0 8px 8px 0; font-size: 14px; }
+.equity-callout p { color: var(--ink); }
+.equity-section-head,.equity-company-head { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom: 12px; }
+.equity-section-head p,.equity-company-head p,.equity-card p { font-size: 13px; margin-top: 4px; }
+.equity-controls { display: flex; gap: 9px; flex-wrap: wrap; }
+.equity-thresholds { align-items: end; margin-bottom: 12px; }
+.equity-thresholds input { width: min(100%, 160px); }
+.equity-thresholds span { color: var(--sub); font-size: 13px; padding: 6px 0; }
+.equity-report label { display:grid; gap:3px; font-size:12px; color:var(--sub); }
+.equity-report input,.equity-report select { background:#fff; border:1px solid #cbd6e4; border-radius:7px; color:var(--ink); font:inherit; font-size:14px; padding:7px 9px; min-width:0; }
+.equity-table { overflow-x:auto; border:1px solid var(--rule); border-radius:10px; }
+.equity-table table { width:100%; border-collapse:collapse; min-width:720px; background:#fff; }
+.equity-table :is(td,th) { padding:9px 12px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums; font-size:13px; }
+.equity-table th:nth-child(2),.equity-table th:nth-child(3),.equity-table th:nth-child(4),.equity-table tbody th { text-align:left; }
+.equity-table thead { background:#edf2f8; }
+.equity-sort { border:0; padding:0; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+.equity-sort span { color:var(--blue); font-size:10px; }
+.equity-per { display:block; color:var(--sub); font-size:12px; }
+.equity-table tbody tr:nth-child(even) { background:#f8fafd; }
+.equity-company-link { color: var(--blue); font-weight: 750; padding: 0; text-align: left; }
+.equity-company-link small { display:block; font-weight:400; color:var(--sub); }
+.equity-company-link:hover,.equity-source:hover { text-decoration:underline; }
+.equity-company-head h2 { font-size: clamp(26px,4vw,36px); }
+.equity-company-head small,.equity-metrics small,.equity-events small { color:var(--sub); }
+.equity-source { color:var(--blue); font-size:12px; text-decoration:none; white-space:nowrap; }
+.equity-method { margin:20px 0; padding:13px 16px; border:1px solid var(--rule); border-radius:9px; font-size:13px; }
+.equity-method summary { cursor:pointer; font-weight:700; }
+.equity-method p { margin:8px 0; }
+.equity-grid,.equity-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.equity-metrics { grid-template-columns:repeat(5,minmax(0,1fr)); margin:0 0 15px; }
+.equity-metrics > div,.equity-card { background:#fff; border:1px solid var(--rule); border-radius:10px; padding:15px; min-width:0; }
+.equity-metrics span,.equity-metrics small { display:block; font-size:12px; }
+.equity-metrics strong { display:block; font-size:clamp(16px,1.7vw,22px); white-space:nowrap; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
+.equity-mix { margin:12px 0; }
+.equity-mix > div:first-child { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; font-size:13px; }
+.equity-mix small { color:var(--sub); }
+.equity-mix b { color:var(--blue); margin-right:4px; }
+.equity-customers { border-top:1px solid var(--rule); margin-top:14px; padding-top:11px; }
+.equity-customers p { margin-bottom:4px; }
+.equity-earlier { margin-top:9px; color:var(--sub); font-size:13px; }
+.equity-earlier summary { cursor:pointer; }
+.equity-track { height:6px; margin-top:5px; border-radius:9px; background:#e9eff8; overflow:hidden; }
+.equity-track i { display:block; height:100%; background:#4878d0; border-radius:9px; }
+.equity-facts { display:grid; grid-template-columns:minmax(108px,1fr) 1.6fr; gap:6px 9px; font-size:13px; }
+.equity-facts dt { color:var(--sub); }
+.equity-facts dd { margin:0; font-weight:650; }
+.equity-timeline { margin-top:13px; }
+.equity-events { padding:0; margin:9px 0 0; list-style:none; max-height:280px; overflow:auto; }
+.equity-facilities .equity-events { max-height:none; }
+.equity-events > li { display:grid; grid-template-columns:74px minmax(0,1fr) auto; align-items:start; gap:6px 9px; padding:9px 0; border-top:1px solid var(--rule); font-size:13px; overflow-wrap:anywhere; }
+.equity-events time { font-variant-numeric:tabular-nums; color:var(--sub); font-size:12px; }
+.equity-event-kind { display:inline-block; margin-left:6px; border-radius:4px; padding:0 5px;
+  background:#edf2f8; color:var(--sub); font-size:11px; white-space:nowrap; }
+.equity-empty { padding:8px 0; }
+.equity-footer { margin-top:25px; padding-top:16px; border-top:1px solid var(--rule); }
+.equity-method-link { display:inline-block; padding:8px 15px; border-radius:7px; background:#1e4690;
+  color:#fff; font-size:14px; font-weight:700; text-decoration:none; }
+.equity-method-link:hover { background:#183a78; }
+.equity-method-back { justify-self:start; border:0; cursor:pointer; font-family:inherit; }
+.equity-method-page { display:grid; gap:12px; padding-top:18px; }
+.equity-method-page ul { padding-left:23px; margin:8px 0; }
+.equity-method-page li { margin-top:6px; font-size:13px; }
+.equity-method-example { margin:10px 0; }
+.equity-method-example table { min-width:0; }
+.equity-method-example th:first-child { text-align:left; }
+.equity-method-example thead th:nth-child(n+2) { text-align:right; }
+.equity-method-example :is(th,td) { padding:8px; }
+@media(max-width:650px) {
+  .equity-report { padding-top:14px; }
+  .equity-grid { grid-template-columns:1fr; }
+  .equity-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .equity-card { padding:13px; }
+  .equity-company-title .company-logo { width:80px; height:50px; }
+  .equity-events > li { grid-template-columns:68px minmax(0,1fr); }
+  .equity-events .equity-source { grid-column:2; }
+}
+
+.semi-verdict { display:inline-block; padding:1px 8px; border-radius:5px; font-size:12px; font-weight:700; background:#e9edf3; color:#44546a; }
+.semi-verdict[data-verdict="통과"] { background:#dcf1ea; color:#0d5f59; }
+.semi-verdict[data-verdict="보류"] { background:#fdf0d5; color:#7c4f05; }
+.equity-table td.semi-verdict-cell { text-align:left; white-space:normal; min-width:150px; }
+.semi-reason { display:block; margin-top:2px; color:var(--sub); font-size:11px; line-height:1.4; }
+.equity-callout .semi-verdict { margin-left:5px; }
+.semi-verdicts { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 17px; }
+.semi-verdicts button { padding:7px 14px; border:1px solid #cbd6e4; border-radius:7px; background:#fff; color:var(--ink); font:inherit; font-size:13px; cursor:pointer; }
+.semi-verdicts button[aria-pressed="true"] { background:#1e4690; border-color:#1e4690; color:#fff; }
+.genic-charts { display: grid; gap: 13px; margin-bottom: 13px; }
+.genic-charts > * { min-width: 0; }
+.genic-card { min-width: 0; }
+.genic-legend, .genic-values, .genic-note-heading { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.genic-legend, .genic-values { color: var(--sub); font-size: 12px; }
+.genic-legend span, .genic-values span { white-space: nowrap; }
+.genic-legend i, .genic-values i {
+  display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle;
+}
+.genic-candle-key { margin-left: auto; }
+.genic-weekly-frame { min-width: 0; margin-top: 6px; }
+.genic-weekly-plot { display: block; width: 100%; }
+.genic-week-ranges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.genic-week-ranges button {
+  padding: 4px 9px; font: inherit; font-size: 12px; cursor: pointer;
+  border: 1px solid #cbd6e4; border-radius: 6px; background: #fff; color: var(--ink);
+}
+.genic-week-ranges button[aria-pressed="true"] {
+  background: #e8efff; color: #204488; border-color: #97addb; font-weight: 700;
+}
+.genic-weekly-plot text { fill: var(--sub); font: 12px Inter, sans-serif; }
+.genic-grid-line { stroke: var(--rule); }
+.genic-cursor { stroke: #879bb7; stroke-dasharray: 4 4; }
+.genic-week-hit { cursor: crosshair; }
+.genic-marker-leader { stroke:#6a7482; stroke-width:1; stroke-dasharray:2 3; pointer-events:none; }
+.genic-marker circle { fill: #223a61; stroke: white; stroke-width: 1.5; }
+.genic-marker[data-event-kind="뉴스"] circle { fill:#674598; }
+.genic-marker text { fill: white; font-weight: 700; }
+.genic-marker:hover circle, .genic-marker:focus-visible circle { fill: #245bb6; stroke: #d6e4ff; }
+.genic-week-info { display: grid; gap: 5px; margin: 8px 0; padding: 10px; background: #f3f6fc; border-radius: 7px; }
+.genic-week-info label { display: flex; align-items: center; gap: 8px; }
+.genic-week-info input[type="range"] { padding: 0; width: min(75%, 255px); accent-color: #2451ab; }
+.genic-values { font-variant-numeric: tabular-nums; }
+.genic-values strong, .genic-values b { color: var(--ink); }
+.genic-ma-values { padding-top: 4px; border-top: 1px solid var(--rule); }
+.genic-order-notes { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.genic-order-notes ol { margin: 9px 0 0; padding-left: 26px; }
+.genic-order-notes li { margin-bottom: 7px; padding: 3px 5px; scroll-margin-top: 65px; }
+.genic-order-notes li:focus { outline: 2px solid #4176d5; border-radius: 5px; }
+.genic-note-heading { align-items: baseline; font-size: 13px; }
+.genic-note-heading time { color: var(--sub); font-size: 12px; }
+.genic-financials { min-width: 0; margin-top: 12px; }
+.genic-filing-list { margin-top: 8px; font-size: 13px; }
+.genic-filing-list summary { cursor: pointer; }
+.genic-filing-list ul { display: flex; flex-wrap: wrap; gap: 3px 18px; padding: 0; margin: 5px 0 0; list-style: none; }
+@media (max-width: 650px) {
+  .genic-candle-key { margin-left: 0; }
+  .genic-values strong { flex-basis: 100%; }
+}
+.genic-timeline .equity-events { max-height: none; }
+.genic-quarter-plot { display: block; width: 100%; margin-top: 7px; }
+.genic-quarter-plot text { fill: var(--sub); font: 12px Inter, "Apple SD Gothic Neo", sans-serif; }
+.genic-quarter-hit { cursor: pointer; }
+.genic-legend .genic-bar-key { width: 10px; height: 10px; background: currentColor; border-radius: 2px; }
+.genic-legend .genic-dashed { height: 0; border-top: 2px dashed currentColor; }
+.genic-quarter-values { background: #f3f6fc; padding: 7px 10px; border-radius: 7px; }
+@media (max-width: 650px) {
+  .genic-quarter-plot text { font-size: 16px; }
+}
+
+.genic-quarter-plot .genic-missing { font-size: 10px; }
+.flow-card { margin-bottom: 13px; }
+.equity-report .flow-summary { margin-top: 8px; color: var(--ink); font-size: 14px; }
+.equity-report .flow-hint { display: none; }
+.flow-scroll { overflow-x: auto; margin: 6px 0; }
+.flow-plot { display: block; width: 100%; }
+.flow-plot path { fill-opacity: .3; }
+.flow-plot path:hover { fill-opacity: .5; }
+.flow-plot text {
+  fill: var(--sub); font: 15px Inter, "Apple SD Gothic Neo", sans-serif; pointer-events: none;
+  paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round;
+}
+.flow-plot .flow-name { fill: var(--ink); font-weight: 700; }
+@media (max-width: 800px) {
+  .flow-plot { width: 800px; }
+  .equity-report .flow-hint { display: block; }
+}

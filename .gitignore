@@ -1,0 +1,20 @@
+# 비밀값
+.env
+*.key
+
+# 설치·실행 결과물
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+work/
+output/
+report_app/dist/
+report_app/src/data.json
+.agents/
+
+.DS_Store

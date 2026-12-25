@@ -264,8 +264,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    min-width: 640px;
+    min-width: 560px;
   }
+  main { min-width: 0; }
+  main a { color: var(--accent-text); }
   .flow-node {
     flex: 1;
     background: var(--surface);
@@ -402,18 +404,6 @@
     font-weight: 600;
     color: var(--muted);
   }
-  .block-code {
-    margin: 0;
-    padding: 13px 14px;
-    background: var(--code-bg);
-    color: var(--code-text);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12.8px;
-    line-height: 1.55;
-    overflow-x: auto;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
   .block-prompt {
     margin: 0;
     padding: 13px 14px;
@@ -517,32 +507,6 @@
     color: var(--muted);
   }
 
-  .os-switch {
-    display: inline-flex;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 3px;
-    gap: 3px;
-    margin: 6px 0 12px;
-  }
-  .os-tab {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    padding: 5px 12px;
-    border-radius: 7px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .os-tab.active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-  }
-  .os-panel { display: none; }
-  .os-panel.active { display: block; }
 
   .toast {
     position: fixed;
@@ -560,7 +524,6 @@
     z-index: 100;
   }
   .toast.show { opacity: 1; }
-  .hidden-meta { display: none; }
 </style>
 </head>
 <body>
@@ -585,14 +548,16 @@
   <aside class="sidebar" aria-label="단계 목차">
     <p class="sidebar-title">진행 단계</p>
     <ul class="nav-list" id="navList">
-      <li><a class="nav-link" href="#step-0" data-nav="0"><span class="nav-badge">0</span>AI 도우미 연결</a></li>
-      <li><a class="nav-link" href="#step-1" data-nav="1"><span class="nav-badge">1</span>준비물 확인</a></li>
-      <li><a class="nav-link" href="#step-2" data-nav="2"><span class="nav-badge">2</span>OpenDART API 키 발급</a></li>
-      <li><a class="nav-link" href="#step-3" data-nav="3"><span class="nav-badge">3</span>프로젝트 폴더 설치</a></li>
-      <li><a class="nav-link" href="#step-4" data-nav="4"><span class="nav-badge">4</span>분석할 기업 목록 지정</a></li>
-      <li><a class="nav-link" href="#step-5" data-nav="5"><span class="nav-badge">5</span>데이터 수집·가공</a></li>
-      <li><a class="nav-link" href="#step-6" data-nav="6"><span class="nav-badge">6</span>HTML 리포트 빌드·열기</a></li>
-      <li><a class="nav-link" href="#faq"><span class="nav-badge">?</span>막힐 때 해결하기</a></li>
+      <li><a class="nav-link" href="#step-0" data-nav="0"><span class="nav-badge">0</span>AI 앱 준비</a></li>
+      <li><a class="nav-link" href="#step-1" data-nav="1"><span class="nav-badge">1</span>프로젝트·도구 설치</a></li>
+      <li><a class="nav-link" href="#step-2" data-nav="2"><span class="nav-badge">2</span>ego-browser 설치</a></li>
+      <li><a class="nav-link" href="#step-3" data-nav="3"><span class="nav-badge">3</span>OpenDART 인증키</a></li>
+      <li><a class="nav-link" href="#step-4" data-nav="4"><span class="nav-badge">4</span>분석할 기업 정하기</a></li>
+      <li><a class="nav-link" href="#step-5" data-nav="5"><span class="nav-badge">5</span>자료 수집</a></li>
+      <li><a class="nav-link" href="#step-6" data-nav="6"><span class="nav-badge">6</span>리포트 완성</a></li>
+      <li><a class="nav-link" href="#tools"><span class="nav-badge">i</span>설치되는 도구</a></li>
+      <li><a class="nav-link" href="#more"><span class="nav-badge">+</span>더 해보기</a></li>
+      <li><a class="nav-link" href="#faq"><span class="nav-badge">?</span>막힐 때</a></li>
     </ul>
     <div class="sidebar-note">
       체크한 내용은 이 브라우저에 자동 저장됩니다.<br>
@@ -600,461 +565,425 @@
     </div>
   </aside>
 
-  <main id="guide-main" data-guide-version="1.0">
+  <main id="guide-main" data-guide-version="2.0">
     <!-- Hero -->
     <section class="hero">
-      <span class="eyebrow">초보자용 · AI 동반 진행 가능</span>
+      <span class="eyebrow">초보자용 · 프롬프트만 붙여넣기</span>
       <h1>내가 원하는 기업들로<br>분석 HTML 리포트 직접 만들기</h1>
       <p class="lead">
-        이 페이지는 전달받은 프로젝트 패키지로 <strong>OpenDART 공시·재무·주가 데이터</strong>를 모으고,
-        클릭해서 볼 수 있는 <strong>단일 HTML 분석 리포트</strong>를 만드는 전 과정을 한 단계씩 안내합니다.
-        어려운 명령어를 외울 필요 없이, 옆에 있는 AI 도우미(ego-browser / CDP 브라우저 연동 AI)에게
-        이 페이지를 보여 주면서 하나씩 따라가세요.
+        각 단계의 <strong>프롬프트를 복사해 AI에게 붙여넣으면</strong> AI가 설치, 자료 수집, 리포트 제작을 합니다.
+        직접 하는 일은 AI 앱 설치, OpenDART 가입과 인증키 입력, ego lite 첫 설정입니다.
       </p>
-
       <div class="meta-row">
-        <span class="meta-pill">예상 소요: 처음 1회 30~60분</span>
-        <span class="meta-pill">필요 계정: OpenDART 무료 인증키</span>
-        <span class="meta-pill">최종 결과: 단일 <code>.html</code> 파일</span>
+        <span class="meta-pill">Mac · Windows</span>
+        <span class="meta-pill">필요 계정: AI 앱, OpenDART(무료)</span>
+        <span class="meta-pill">최종 결과: <code>.html</code> 파일 하나</span>
       </div>
-
-      <div class="flow-box" aria-label="전체 작업 흐름">
+      <div class="flow-box" aria-label="진행 방법">
         <div class="flow-steps">
-          <div class="flow-node"><strong>1. 준비</strong>Python · Node.js</div>
+          <div class="flow-node"><strong>1. 복사</strong>단계 프롬프트</div>
           <div class="flow-arrow">→</div>
-          <div class="flow-node"><strong>2. 인증키</strong>OpenDART 키</div>
+          <div class="flow-node"><strong>2. 붙여넣기</strong>AI 대화창</div>
           <div class="flow-arrow">→</div>
-          <div class="flow-node"><strong>3. 기업목록</strong>종목코드 입력</div>
+          <div class="flow-node"><strong>3. 확인</strong>성공 기준과 비교</div>
           <div class="flow-arrow">→</div>
-          <div class="flow-node"><strong>4. 수집·가공</strong>data.json 생성</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node"><strong>5. 빌드</strong>단일 HTML 완성</div>
+          <div class="flow-node"><strong>4. 체크</strong>다음 단계로</div>
         </div>
-      </div>
-    </section>
-
-    <!-- AI Guide Card -->
-    <section class="ai-card" id="ai-instructions" data-role="ai-assistant-guide">
-      <h2>ego-browser / CDP AI 도우미에게 이 가이드 읽히는 법</h2>
-      <p>
-        이 HTML은 AI가 DOM 구조(<code>data-step</code>, <code>data-done</code>, <code>data-success-criteria</code>)를
-        쉽게 읽고, 현재 체크된 진행 단계에 맞춰 쉬운 말로 설명할 수 있도록 설계되어 있습니다.
-        아래 문장을 복사해서 지인의 AI에게 그대로 붙여넣으세요.
-      </p>
-      <div class="block-wrap">
-        <div class="block-head">
-          <span>AI에게 처음 보낼 지시문 (복사해서 붙여넣기)</span>
-          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-init">복사</button>
-        </div>
-        <pre class="block-prompt" id="prompt-init">나는 컴퓨터가 익숙하지 않은 초보자야.
-지금 브라우저에 열려 있는 "기업 분석 HTML 리포트 따라하기 가이드" 페이지를 읽고,
-아직 완료 표시가 안 된 첫 번째 단계(data-done="false")부터 하나씩 도와줘.
-
-설명 규칙:
-1. 한 번에 딱 1단계만 쉽게 설명해줘.
-2. 내가 해야 할 행동(어디를 누르고 무엇을 복사/입력할지)을 번호로 짧게 알려줘.
-3. 전문 용어가 나오면 일상적인 말로 풀어서 설명해줘.
-4. "이렇게 보이면 성공" 기준을 확인한 뒤 다음 단계로 넘어가자.
-5. 내가 에러 화면을 보여주면 원인 1줄과 다음 행동 1개만 먼저 알려줘.
-6. API 키나 비밀번호 같은 비밀값은 절대 화면이나 채팅 기록에 남기지 않도록 안내해줘.</pre>
       </div>
     </section>
 
     <!-- Step 0 -->
     <article class="step-card" id="step-0" data-step="0" data-done="false"
-      data-step-title="AI 도우미 연결하기"
-      data-success-criteria="AI가 현재 가이드 페이지의 제목과 완료되지 않은 첫 단계를 정확히 읽어 답했다">
+      data-step-title="AI 앱 준비"
+      data-success-criteria="AI가 현재 폴더 위치와 운영체제를 답하고 명령을 직접 실행할 수 있다고 확인했다">
       <div class="step-header">
         <div>
-          <div class="step-kicker">Step 0 · 시작하기</div>
-          <h2>ego-browser / AI 도우미 연결하기</h2>
+          <div class="step-kicker">Step 0 · 직접 하기</div>
+          <h2>AI 앱을 설치하고 빈 폴더 열기</h2>
         </div>
-        <span class="step-time">약 3분</span>
+        <span class="step-time">약 10분</span>
       </div>
-      <p class="step-summary">
-        혼자 하면 막막할 수 있습니다. 먼저 이 페이지를 AI 도우미와 함께 볼 수 있게 연결해 둡니다.
-      </p>
+      <p class="step-summary">명령을 대신 실행해 줄 AI 앱이 필요합니다. 웹사이트 채팅창이 아니라 <strong>내 컴퓨터의 폴더를 여는 앱</strong>이어야 합니다.</p>
       <ol class="action-list">
-        <li>이 HTML 파일을 <strong>ego-browser</strong> 또는 CDP 연결이 켜진 브라우저 탭으로 엽니다.</li>
-        <li>사용하는 AI 도우미(에이전트)를 켜고, 위의 <strong>“AI에게 처음 보낼 지시문”</strong>을 복사해 붙여넣습니다.</li>
-        <li>상단의 <strong>“진행상태 복사”</strong> 버튼을 누르면, 언제든 지금 몇 단계까지 했는지 AI에게 한 번에 공유할 수 있습니다.</li>
+        <li><strong>Claude 데스크톱 앱</strong>(<a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>)의 Code 탭이나 <strong>Codex</strong>(<a href="https://openai.com/codex" target="_blank" rel="noopener">openai.com/codex</a>) 중 쓰는 것을 설치하고 로그인합니다.</li>
+        <li>바탕화면이나 문서 폴더에 <code>company-report</code>라는 빈 폴더를 만듭니다.</li>
+        <li>AI 앱에서 그 폴더를 열고 새 대화를 시작한 뒤 아래 프롬프트를 붙여넣습니다.</li>
       </ol>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>AI에게 붙여넣기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-s0">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-s0">나는 컴퓨터가 익숙하지 않은 초보자야. 앞으로 이 폴더에서 기업 분석 HTML 리포트를 만들 거야.
+
+먼저 네가 이 폴더에서 일할 수 있는지 확인해줘.
+1. 지금 열린 폴더의 위치와 내 운영체제를 알려줘.
+2. 폴더가 비어 있는지 확인해줘.
+3. 네가 터미널 명령을 직접 실행할 수 있는지 알려줘.
+
+앞으로 지킬 규칙:
+- 명령은 네가 직접 실행하고, 나에게 터미널 명령을 시키지 마.
+- 한 번에 한 단계만 하고, 결과와 다음 할 일을 쉬운 말로 짧게 알려줘.
+- 프로그램을 새로 설치하기 전에는 이름과 공식 사이트를 말하고 내 동의를 받아줘.
+- API 키나 비밀번호는 채팅으로 묻지 마.</pre>
+      </div>
       <div class="callout callout-ok">
         <strong>이렇게 보이면 성공</strong>
-        AI가 “기업 분석 HTML 리포트 따라하기 가이드”의 Step 0 또는 Step 1을 정확히 읽어 설명하기 시작합니다.
+        AI가 <code>company-report</code> 폴더 위치와 내 운영체제를 정확히 답합니다.
       </div>
       <div class="check-footer">
         <label class="check-label">
           <input type="checkbox" data-check="0">
-          <span>Step 0 완료 (AI가 이 페이지를 읽고 안내 중)</span>
+          <span>Step 0 완료 (AI가 내 폴더를 확인함)</span>
         </label>
-        <button type="button" class="btn copy-btn" data-copy-target="prompt-s0">이 단계 AI 질문 복사</button>
       </div>
-      <pre class="hidden-meta" id="prompt-s0">Step 0을 진행 중이야. 지금 열려 있는 가이드 페이지의 전체 단계 수와 내가 다음에 해야 할 Step 1 내용을 초보자 눈높이로 3줄 이내로 요약해줘.</pre>
     </article>
 
     <!-- Step 1 -->
     <article class="step-card" id="step-1" data-step="1" data-done="false"
-      data-step-title="필수 프로그램 준비물 확인"
-      data-success-criteria="터미널에서 python3(또는 python) --version 과 node --version 결과가 모두 버전 숫자로 출력된다">
+      data-step-title="프로젝트·도구 설치"
+      data-success-criteria="scripts/check.py 결과에서 OpenDART 인증키를 뺀 필수 항목(Python, Node.js, 리포트 화면 부품, Korea Trade CLI, 스킬)이 모두 정상이다">
       <div class="step-header">
         <div>
-          <div class="step-kicker">Step 1 · 환경 준비</div>
-          <h2>필수 프로그램 설치 확인 (Python · Node.js)</h2>
+          <div class="step-kicker">Step 1 · AI가 설치</div>
+          <h2>프로젝트와 필요한 도구를 한 번에 설치하기</h2>
         </div>
-        <span class="step-time">약 10분</span>
+        <span class="step-time">약 10~20분</span>
       </div>
-      <p class="step-summary">
-        데이터를 모으는 데 <strong>Python</strong>이, 최종 HTML 화면을 만드는 데 <strong>Node.js</strong>가 필요합니다.
-        이미 설치되어 있는지 먼저 확인합니다.
-      </p>
-
-      <div class="os-switch" role="tablist" aria-label="운영체제 선택">
-        <button type="button" class="os-tab active" data-os="mac" role="tab" aria-selected="true">Mac</button>
-        <button type="button" class="os-tab" data-os="win" role="tab" aria-selected="false">Windows</button>
-      </div>
-
-      <div class="os-panel active" data-os-panel="mac">
-        <ol class="action-list">
-          <li><code>Command (⌘) + Space</code>를 누르고 <strong>터미널(Terminal)</strong>을 입력해 실행합니다.</li>
-          <li>아래 명령어를 복사해 붙여넣고 <code>Enter</code>를 누릅니다.</li>
-        </ol>
-        <div class="block-wrap">
-          <div class="block-head">
-            <span>Mac 버전 확인 명령어</span>
-            <button type="button" class="btn copy-btn" data-copy-target="cmd-s1-mac">복사</button>
-          </div>
-          <pre class="block-code" id="cmd-s1-mac">python3 --version && node --version && npm --version</pre>
+      <p class="step-summary">리포트 프로그램, 수출입 조회 CLI, AI용 스킬까지 GitHub에서 받아 한꺼번에 설치합니다.</p>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>AI에게 붙여넣기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-s1">복사</button>
         </div>
-      </div>
+        <pre class="block-prompt" id="prompt-s1">https://github.com/Roy-Han-MCP/screenning 저장소를 지금 열린 빈 폴더에 바로 내려받아 설치해줘. 하위 폴더를 새로 만들지 마.
 
-      <div class="os-panel" data-os-panel="win">
-        <ol class="action-list">
-          <li>시작 메뉴에서 <strong>PowerShell</strong>을 검색해 실행합니다.</li>
-          <li>아래 명령어를 복사해 붙여넣고 <code>Enter</code>를 누릅니다.</li>
-        </ol>
-        <div class="block-wrap">
-          <div class="block-head">
-            <span>Windows 버전 확인 명령어</span>
-            <button type="button" class="btn copy-btn" data-copy-target="cmd-s1-win">복사</button>
-          </div>
-          <pre class="block-code" id="cmd-s1-win">python --version; node --version; npm --version</pre>
-        </div>
-      </div>
+1. git이 있으면 clone하고, 없으면 https://github.com/Roy-Han-MCP/screenning/archive/refs/heads/main.zip 을 받아 압축을 풀어줘.
+2. 받은 폴더의 AGENTS.md를 읽고 앞으로 그 규칙을 따라줘.
+3. Python 3.12 이상과 Node.js LTS가 있는지 확인해줘. 없으면 공식 사이트를 알려주고 내 동의를 받은 뒤 설치해줘.
+4. scripts/setup.py를 실행해줘. Python 부품, 리포트 화면 부품, Korea Trade CLI, 스킬이 설치돼.
+5. scripts/check.py를 실행하고 결과를 표로 보여줘.
 
-      <div class="callout callout-warn">
-        <strong>“command not found” / “인식되지 않습니다”가 뜨면?</strong>
-        AI 도우미에게 내 운영체제(Mac 또는 Windows)를 말하고, Python 3.11+ 와 Node.js LTS 공식 설치 방법을 한 줄씩 안내받으세요.
+OpenDART 인증키는 아직 없으니 그 항목만 "필요"로 나오는 게 정상이야. 다른 항목이 "필요"면 해결하고 다시 점검해줘.</pre>
       </div>
+      <ol class="action-list">
+        <li>설치가 끝나면 <strong>같은 폴더에서 새 대화</strong>를 한 번 엽니다. 그래야 방금 설치한 스킬을 AI가 자동으로 불러옵니다.</li>
+      </ol>
       <div class="callout callout-ok">
         <strong>이렇게 보이면 성공</strong>
-        <code>Python 3.x.x</code>, <code>v20.x.x</code>(또는 이상), <code>10.x.x</code> 같은 숫자 3줄이 모두 나옵니다.
+        점검 결과에서 <strong>OpenDART 인증키</strong>만 “필요”이고 나머지 필수 항목은 “정상”입니다. “선택” 항목은 없어도 됩니다.
       </div>
       <div class="check-footer">
         <label class="check-label">
           <input type="checkbox" data-check="1">
-          <span>Step 1 완료 (Python, Node.js, npm 버전 모두 확인)</span>
+          <span>Step 1 완료 (인증키를 뺀 필수 항목 정상)</span>
         </label>
-        <button type="button" class="btn copy-btn" data-copy-target="prompt-s1">이 단계 AI 질문 복사</button>
       </div>
-      <pre class="hidden-meta" id="prompt-s1">Step 1(Python, Node.js 확인)을 진행 중이야. 내가 명령어 결과를 붙여넣으면 설치가 제대로 됐는지 확인해주고, 안 된 게 있으면 공식 홈페이지에서 클릭 몇 번으로 설치하는 방법을 단계별로 알려줘.</pre>
     </article>
 
     <!-- Step 2 -->
     <article class="step-card" id="step-2" data-step="2" data-done="false"
-      data-step-title="OpenDART API 키 발급"
-      data-success-criteria="본인 계정으로 OpenDART 인증키를 발급받았고, 채팅이나 공개 화면에 노출하지 않고 메모해 두었다">
+      data-step-title="ego-browser 설치"
+      data-success-criteria="AI가 ego-browser로 OpenDART 페이지를 열고 제목을 답했다">
       <div class="step-header">
         <div>
-          <div class="step-kicker">Step 2 · 인증키 발급</div>
-          <h2>나만의 OpenDART API 키 발급받기</h2>
+          <div class="step-kicker">Step 2 · AI와 함께</div>
+          <h2>AI가 쓰는 브라우저 ego-browser 설치하기</h2>
         </div>
         <span class="step-time">약 5분</span>
       </div>
-      <p class="step-summary">
-        기업의 재무제표와 공시는 금융감독원 <strong>OpenDART</strong>에서 가져옵니다.
-        <strong>무료</strong>이며, 다른 사람의 키가 아닌 <strong>본인 키</strong>를 써야 호출 한도와 보안이 안전합니다.
-      </p>
-      <ol class="action-list">
-        <li>브라우저에서 <strong>opendart.fss.or.kr</strong>(OpenDART 공식 사이트)에 접속합니다.</li>
-        <li>회원가입 후 로그인합니다.</li>
-        <li>상단 메뉴에서 <strong>인증키 신청/관리 → 인증키 신청</strong>으로 이동해 개인용 무료 키를 신청합니다.</li>
-        <li>발급된 긴 영문+숫자 문자열(인증키)을 안전한 곳에 복사해 둡니다.</li>
-      </ol>
-      <div class="callout callout-danger">
-        <strong>절대 주의 (보안)</strong>
-        발급받은 API 키는 <strong>비밀번호와 같습니다.</strong> 카카오톡, 이메일, 공개 깃허브, AI 채팅창에 그대로 붙여넣지 마세요.
-        Step 3에서 내 컴퓨터의 <code>.env</code> 파일 안에만 직접 넣습니다.
+      <p class="step-summary">AI가 웹페이지를 열고 완성된 리포트를 눈으로 확인할 때 쓰는 도구입니다. <strong>ego lite</strong> 앱을 설치하면 함께 들어옵니다.</p>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>AI에게 붙여넣기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-s2">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-s2">ego-browser를 설치하도록 도와줘.
+
+1. ego-browser 명령이 이미 있는지 확인해줘. 있으면 4번으로 가.
+2. 공식 사이트 https://lite.ego.app/ 를 열어서 내 운영체제용 설치 파일 받는 법을 알려줘.
+3. 앱을 처음 켜면 나오는 설정 화면은 내가 직접 누를게. 끝났다고 할 때까지 기다려줘.
+4. "ego-browser skill"을 실행해 사용법을 읽고, 새 탭에서 https://opendart.fss.or.kr 을 열어 페이지 제목을 알려줘.
+
+설정을 마쳤는데도 명령을 찾지 못하면 앱을 다시 열어야 하는지 확인해줘.</pre>
+      </div>
+      <div class="callout callout-warn">
+        <strong>설치하지 못해도 다음으로 갈 수 있습니다</strong>
+        리포트를 만드는 데 꼭 필요하지는 않습니다. 없으면 AI 앱의 내장 브라우저나 평소 쓰는 브라우저로 확인합니다.
       </div>
       <div class="callout callout-ok">
         <strong>이렇게 보이면 성공</strong>
-        OpenDART 인증키 관리 화면에서 상태가 <strong>사용가능</strong>(또는 정상 발급)으로 표시되고, 내 키를 확보했습니다.
+        ego lite 창에 OpenDART 사이트가 열리고 AI가 페이지 제목을 답합니다.
       </div>
       <div class="check-footer">
         <label class="check-label">
           <input type="checkbox" data-check="2">
-          <span>Step 2 완료 (본인 OpenDART 인증키 발급 완료)</span>
+          <span>Step 2 완료 (ego-browser로 페이지 열림)</span>
         </label>
-        <button type="button" class="btn copy-btn" data-copy-target="prompt-s2">이 단계 AI 질문 복사</button>
       </div>
-      <pre class="hidden-meta" id="prompt-s2">Step 2(OpenDART 무료 인증키 발급)를 진행 중이야. opendart.fss.or.kr 사이트에서 회원가입부터 인증키 발급 화면까지 어디를 눌러야 하는지 안내해줘. 단, 내 실제 API 키 값은 절대 채팅창에 물어보지 마.</pre>
     </article>
 
     <!-- Step 3 -->
     <article class="step-card" id="step-3" data-step="3" data-done="false"
-      data-step-title="전달받은 프로젝트 폴더 설치"
-      data-success-criteria="전달받은 패키지 폴더에 Python 가상환경(.venv), npm 패키지(node_modules), 본인 DART_API_KEY가 담긴 .env 파일이 모두 준비되었다">
+      data-step-title="OpenDART 인증키"
+      data-success-criteria="scripts/check.py 결과에서 OpenDART 인증키 항목이 정상(인증 성공)이다">
       <div class="step-header">
         <div>
-          <div class="step-kicker">Step 3 · 설치</div>
-          <h2>프로젝트 폴더 압축 해제 및 라이브러리 설치</h2>
+          <div class="step-kicker">Step 3 · 키는 직접 입력</div>
+          <h2>내 OpenDART 인증키 발급받아 넣기</h2>
         </div>
-        <span class="step-time">약 10분</span>
+        <span class="step-time">약 5~10분</span>
       </div>
-      <p class="step-summary">
-        지인에게서 전달받은 압축 파일(예: <code>dart-company-report.zip</code>)을 풀고,
-        필요한 부품을 자동으로 내려받습니다. <strong>처음 한 번만</strong> 하면 됩니다.
-      </p>
-      <ol class="action-list">
-        <li>전달받은 압축 파일을 찾기 쉬운 곳(예: 홈 폴더의 <code>dart-company-report</code>)에 풉니다.</li>
-        <li>터미널을 열어 해당 폴더로 이동합니다.</li>
-        <li>아래 명령어를 순서대로 붙여넣어 Python 부품과 리포트 앱 부품을 설치합니다.</li>
-      </ol>
-
+      <p class="step-summary">공시와 재무 자료는 금융감독원 <strong>OpenDART</strong>에서 받습니다. 무료이며 <strong>본인 키</strong>를 써야 합니다.</p>
       <div class="block-wrap">
         <div class="block-head">
-          <span>1) 폴더 이동 및 Python 부품 설치 (Mac 기준)</span>
-          <button type="button" class="btn copy-btn" data-copy-target="cmd-s3-py">복사</button>
+          <span>AI에게 붙여넣기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-s3">복사</button>
         </div>
-        <pre class="block-code" id="cmd-s3-py">cd ~/dart-company-report
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt</pre>
-      </div>
+        <pre class="block-prompt" id="prompt-s3">OpenDART 인증키를 발급받아 이 프로젝트에 넣도록 도와줘.
 
-      <div class="block-wrap">
-        <div class="block-head">
-          <span>2) HTML 리포트 앱 부품 설치</span>
-          <button type="button" class="btn copy-btn" data-copy-target="cmd-s3-node">복사</button>
-        </div>
-        <pre class="block-code" id="cmd-s3-node">cd report_app
-npm install
-cd ..</pre>
-      </div>
+1. https://opendart.fss.or.kr 의 인증키 신청 화면을 열어줘. 회원가입, 로그인, 약관 동의, 신청은 내가 직접 할게.
+2. 내가 발급받았다고 하면 이 폴더의 .env 파일을 메모장(Windows)이나 텍스트 편집기(Mac)로 열어줘.
+3. DART_API_KEY= 바로 뒤에 내가 키를 붙여넣고 저장할게. 띄어쓰기와 따옴표가 필요 없다는 것도 알려줘.
+4. 저장했다고 하면 scripts/check.py를 실행해서 인증에 성공했는지만 알려줘.
 
-      <div class="block-wrap">
-        <div class="block-head">
-          <span>3) .env 파일 만들기 (키 값은 직접 수정!)</span>
-          <button type="button" class="btn copy-btn" data-copy-target="cmd-s3-env">복사</button>
-        </div>
-        <pre class="block-code" id="cmd-s3-env">cp .env.example .env</pre>
+.env 내용을 읽거나 화면에 출력하지 말고, 키 값을 채팅으로 묻지도 마.</pre>
       </div>
-      <p style="font-size:13.8px; color:var(--muted); margin-top:-6px;">
-        생성된 <code>.env</code> 파일을 텍스트 편집기로 열어 <code>DART_API_KEY=여기에_본인_키_입력</code> 형태로 저장하세요.
-        (폴더명이 <code>semi152_report_app</code>처럼 다르면 그 폴더 이름으로 들어갑니다.)
-      </p>
-
+      <div class="callout callout-danger">
+        <strong>키는 비밀번호와 같습니다</strong>
+        카카오톡, 이메일, GitHub, AI 채팅창에 붙여넣지 마세요. 내 컴퓨터의 <code>.env</code> 파일에만 넣습니다. 실수로 채팅에 붙여넣었다면 OpenDART에서 키를 새로 발급받으세요.
+      </div>
       <div class="callout callout-ok">
         <strong>이렇게 보이면 성공</strong>
-        에러(빨간 <code>ERROR</code>) 없이 설치가 끝났고, 프로젝트 폴더 안에 <code>.venv</code>, <code>node_modules</code>, <code>.env</code>가 생겼습니다.
+        점검 결과에 <strong>정상 OpenDART 인증키 - 인증 성공</strong>이 나옵니다.
       </div>
       <div class="check-footer">
         <label class="check-label">
           <input type="checkbox" data-check="3">
-          <span>Step 3 완료 (라이브러리 설치 및 .env 저장 완료)</span>
+          <span>Step 3 완료 (인증 성공 확인)</span>
         </label>
-        <button type="button" class="btn copy-btn" data-copy-target="prompt-s3">이 단계 AI 질문 복사</button>
       </div>
-      <pre class="hidden-meta" id="prompt-s3">Step 3(프로젝트 폴더 설치)을 진행 중이야. 내 폴더 안의 실제 파일 목록(requirements.txt, report_app 또는 semi152_report_app 폴더명, .env.example 존재 여부)을 기준으로 정확한 실행 명령어를 알려줘. 내 DART_API_KEY는 내가 직접 .env에 넣을게.</pre>
     </article>
 
     <!-- Step 4 -->
     <article class="step-card" id="step-4" data-step="4" data-done="false"
-      data-step-title="분석할 기업 목록 지정"
-      data-success-criteria="분석하고 싶은 기업의 6자리 종목코드 목록과 보고서 제목·기준 연도/분기가 설정되었다">
+      data-step-title="분석할 기업 정하기"
+      data-success-criteria="report.config.json에 확인받은 6자리 종목코드, 제목, 연도, 분기가 저장되었다">
       <div class="step-header">
         <div>
-          <div class="step-kicker">Step 4 · 대상 선택</div>
-          <h2>분석하고 싶은 내 기업 목록 정하기</h2>
+          <div class="step-kicker">Step 4 · AI가 설정</div>
+          <h2>분석할 기업 정하기</h2>
         </div>
         <span class="step-time">약 5분</span>
       </div>
-      <p class="step-summary">
-        기본 패키지는 예시(반도체 152개 / 2026년 3분기 기준)로 설정되어 있을 수 있습니다.
-        여기서 <strong>내가 보고 싶은 기업들의 6자리 종목코드</strong>와 기준 시점으로 바꿉니다.
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>바꿀 항목</th>
-            <th>예시 값</th>
-            <th>설명</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>종목코드 목록</td>
-            <td><code>005930, 000660</code></td>
-            <td>6자리 숫자 코드 (앞자리 <code>0</code>을 빠뜨리지 않도록 주의)</td>
-          </tr>
-          <tr>
-            <td>보고서 제목</td>
-            <td><code>관심 기업 분석 리포트</code></td>
-            <td>완성된 HTML 상단에 보이는 제목</td>
-          </tr>
-          <tr>
-            <td>사업연도 / 분기</td>
-            <td><code>2026</code> / <code>11014</code></td>
-            <td>1분기 <code>11013</code> · 반기 <code>11012</code> · 3분기 <code>11014</code> · 사업보고서 <code>11011</code></td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="callout callout-warn">
-        <strong>처음 테스트할 때는 소수로 먼저!</strong>
-        100개 이상을 한 번에 돌리면 수집 시간이 오래 걸립니다.
-        먼저 <strong>3~5개 기업</strong>만으로 끝까지 HTML을 만들어 보고, 잘 되면 원하는 전체 기업으로 늘리세요.
+      <p class="step-summary">회사 이름만 알려 주면 AI가 종목코드를 찾아 설정합니다. 처음에는 <strong>3~5개</strong>로 끝까지 만들어 보세요.</p>
+      <ol class="action-list">
+        <li>프롬프트를 붙여넣은 뒤 <strong>첫 줄의 회사 이름</strong>과 제목만 원하는 것으로 바꿔 보냅니다.</li>
+      </ol>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>AI에게 붙여넣기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-s4">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-s4">분석할 회사: 삼성전자, SK하이닉스, 에이피알
+보고서 제목: 관심 기업 분석 리포트
+
+company-report 스킬을 읽고 report.config.json을 설정해줘.
+1. 회사마다 6자리 종목코드를 찾아 회사 이름과 함께 표로 보여주고 맞는지 물어봐.
+2. 모든 회사의 정기보고서가 나온 가장 최근 분기를 확인해서 연도와 분기를 정해줘.
+3. 내가 맞다고 하면 저장하고, 저장된 내용을 쉬운 말로 알려줘.</pre>
       </div>
       <div class="callout callout-ok">
         <strong>이렇게 보이면 성공</strong>
-        종목코드 3~5개(앞자리 0 유지)로 테스트 실행 대상이 준비되었습니다.
+        회사 이름과 종목코드가 맞고, 어느 해 몇 분기 기준인지 AI가 알려줍니다.
       </div>
       <div class="check-footer">
         <label class="check-label">
           <input type="checkbox" data-check="4">
-          <span>Step 4 완료 (분석할 종목코드 목록 준비)</span>
+          <span>Step 4 완료 (기업·분기 저장)</span>
         </label>
-        <button type="button" class="btn copy-btn" data-copy-target="prompt-s4">이 단계 AI 질문 복사</button>
       </div>
-      <pre class="hidden-meta" id="prompt-s4">Step 4(분석할 기업 목록 지정)를 진행 중이야. 내가 원하는 기업 이름들을 알려줄 테니 6자리 종목코드로 정리해주고, 현재 프로젝트의 설정 파일(또는 collect/build 스크립트)에서 종목코드, 제목(TITLE), 사업연도(bsns_year), 분기코드(reprt_code)를 어디서 바꿔야 하는지 정확히 찾아줘.</pre>
     </article>
 
     <!-- Step 5 -->
     <article class="step-card" id="step-5" data-step="5" data-done="false"
-      data-step-title="데이터 수집 및 data.json 생성"
-      data-success-criteria="수집 스크립트와 build 스크립트가 오류 없이 끝나고 report_app/src/data.json(또는 semi152_report_app/src/data.json) 파일이 갱신되었다">
+      data-step-title="자료 수집"
+      data-success-criteria="수집이 실패 없이 끝났거나 실패 사유를 확인했고, company_specs.json에 회사별 제품 매출이 정리되었다">
       <div class="step-header">
         <div>
-          <div class="step-kicker">Step 5 · 데이터 생성</div>
-          <h2>공시·재무·주가 수집 및 <code>data.json</code> 만들기</h2>
+          <div class="step-kicker">Step 5 · AI가 수집</div>
+          <h2>공시·재무·주가 모으기</h2>
         </div>
-        <span class="step-time">5~30분 (기업 수에 비례)</span>
+        <span class="step-time">3개 기업 약 5~15분</span>
       </div>
-      <p class="step-summary">
-        OpenDART와 주가 데이터를 자동으로 내려받고, HTML 화면이 읽을 수 있는 하나의 데이터 파일(<code>data.json</code>)로 정리합니다.
-      </p>
-      <ol class="action-list">
-        <li>가상환경(<code>.venv</code>)이 켜져 있는지 확인합니다 (터미널 줄 앞에 <code>(.venv)</code> 표시).</li>
-        <li><strong>1단계: 데이터 수집 스크립트</strong> 실행 — OpenDART 호출 제한(초당 약 4회) 때문에 기업이 많으면 몇 분~수십 분 걸립니다. 중간에 창을 닫지 마세요.</li>
-        <li><strong>2단계: 데이터 가공(build) 스크립트</strong> 실행 — 수집된 자료를 합쳐 <code>src/data.json</code> 파일을 생성합니다.</li>
-      </ol>
+      <p class="step-summary">공시, 재무제표, 주가를 받고 정기보고서에서 제품별 매출을 정리합니다. 제품별 매출은 AI가 표를 읽어 채우므로 가장 오래 걸립니다.</p>
       <div class="block-wrap">
         <div class="block-head">
-          <span>실행 구조 예시 (전달 패키지 구조에 맞게 AI가 정확한 파일명 안내)</span>
-          <button type="button" class="btn copy-btn" data-copy-target="cmd-s5">복사</button>
+          <span>AI에게 붙여넣기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-s5">복사</button>
         </div>
-        <pre class="block-code" id="cmd-s5">source .venv/bin/activate
-# .env에 저장한 DART_API_KEY 불러오기
-set -a && source .env && set +a
+        <pre class="block-prompt" id="prompt-s5">company-report 스킬에 따라 자료를 모아줘.
 
-# (예시) 1) 데이터 수집 → 2) data.json 생성
-# 실제 스크립트 이름은 패키지 폴더 구조에 따라 AI에게 확인하세요.
-python scripts/collect.py
-python scripts/build.py</pre>
-      </div>
-      <div class="callout callout-warn">
-        <strong>반도체 원본 구조에서 꼭 확인할 점</strong>
-        원본 스크립트(<code>collect152.py</code>, <code>build152.py</code>)에는 기준일(<code>2026-12-24</code>),
-        이전 캐시 폴더(<code>trend65_sources</code>), 기업별 수동 설명(<code>specs152.py</code>) 같은 하드코딩이 있습니다.
-        범용 템플릿으로 받지 않고 원본 스크립트 그대로 받았다면, AI에게 “하드코딩된 부분만 내 기업 목록에 맞게 우회·정리해 달라”고 먼저 요청하세요.
+1. scripts/collect.py를 실행해줘. 중간에 끊기면 같은 명령으로 이어서 받아줘.
+2. 실패한 회사가 있으면 이유를 알려줘.
+3. 회사마다 정기보고서의 제품·매출 표를 읽고 company_specs.json에 제품별 누적 매출과 주요 고객사를 정리해줘.
+4. 표의 단위와 합계를 손익계산서 누적 매출과 맞춰 봐줘. 확인되지 않는 값은 추측하지 말고 비워 둬.
+5. 회사별로 제품별 매출 합계가 맞는지, 비워 둔 항목은 무엇인지 표로 알려줘.</pre>
       </div>
       <div class="callout callout-ok">
         <strong>이렇게 보이면 성공</strong>
-        리포트 앱 폴더의 <code>src/data.json</code> 파일이 생성(또는 방금 시각으로 수정)되었고, 파일 크기가 0바이트가 아닙니다.
+        모든 회사가 수집되고, 회사별 제품 매출 합계 확인 결과가 표로 나옵니다.
       </div>
       <div class="check-footer">
         <label class="check-label">
           <input type="checkbox" data-check="5">
-          <span>Step 5 완료 (data.json 생성 완료)</span>
+          <span>Step 5 완료 (수집·제품 매출 정리)</span>
         </label>
-        <button type="button" class="btn copy-btn" data-copy-target="prompt-s5">이 단계 AI 질문 복사</button>
       </div>
-      <pre class="hidden-meta" id="prompt-s5">Step 5(데이터 수집 및 data.json 생성)를 진행 중이야. 내 폴더에 실제로 있는 수집/빌드 스크립트 이름을 확인해서 실행 순서를 알려주고, OpenDART 호출 제한이나 하드코딩된 날짜/캐시 의존성이 있으면 안전하게 처리하는 방법을 먼저 점검해줘. .env의 키 값은 출력하지 마.</pre>
     </article>
 
     <!-- Step 6 -->
     <article class="step-card" id="step-6" data-step="6" data-done="false"
-      data-step-title="HTML 리포트 빌드 및 열람"
-      data-success-criteria="최종 단일 HTML 파일이 생성되었고 브라우저로 열었을 때 내가 선택한 기업 리스트와 차트가 정상 표시된다">
+      data-step-title="리포트 완성"
+      data-success-criteria="output/report.html이 열리고 회사별 차트와 실적이 보이며 한 회사의 숫자를 DART 원문과 대조했다">
       <div class="step-header">
         <div>
-          <div class="step-kicker">Step 6 · 최종 완성</div>
-          <h2>단일 HTML 리포트 빌드하고 열어보기</h2>
+          <div class="step-kicker">Step 6 · 완성</div>
+          <h2>HTML 리포트 만들고 확인하기</h2>
         </div>
-        <span class="step-time">약 2분</span>
+        <span class="step-time">약 5분</span>
       </div>
-      <p class="step-summary">
-        방금 만든 <code>data.json</code>을 리포트 앱에 합쳐, 인터넷 없이도 더블클릭으로 열 수 있는 <strong>단일 HTML 파일</strong>을 완성합니다.
-      </p>
+      <p class="step-summary">모은 자료를 HTML 파일 하나로 묶고 숫자와 화면을 확인합니다.</p>
       <div class="block-wrap">
         <div class="block-head">
-          <span>리포트 앱 빌드 명령어</span>
-          <button type="button" class="btn copy-btn" data-copy-target="cmd-s6">복사</button>
+          <span>AI에게 붙여넣기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-s6">복사</button>
         </div>
-        <pre class="block-code" id="cmd-s6">cd report_app
-npm run build</pre>
+        <pre class="block-prompt" id="prompt-s6">company-report 스킬에 따라 리포트를 완성해줘.
+
+1. scripts/build.py를 실행해줘. "확인"이나 "실패"가 나오면 뜻을 설명하고 고칠 수 있는 것은 고쳐줘.
+2. output/report.html을 브라우저로 열어서 회사마다 주가 차트, 8개 분기 실적, 매출 흐름이 보이는지 직접 확인해줘.
+3. 회사 한 곳을 골라 최근 분기 매출과 영업이익을 DART 원문과 비교해줘.
+4. 확인한 결과와 빠진 자료를 알려주고, 완성된 파일이 있는 폴더를 열어줘.</pre>
       </div>
-      <ol class="action-list">
-        <li>빌드가 끝나면 <code>dist/index.html</code> (또는 오프라인 export HTML) 파일이 생성됩니다.</li>
-        <li>참고: 이 앱의 <code>prebuild</code>에는 런타임 파일 무결성 검사(<code>verify-protected-runtime.mjs</code>)가 걸려 있습니다. <strong>앱 엔진 코드는 건드리지 않고 <code>src/data.json</code>만 교체</strong>하면 통과합니다.</li>
-        <li>생성된 HTML 파일을 Chrome / Safari / ego-browser로 열어 내가 고른 기업들이 나오는지 확인합니다.</li>
-      </ol>
       <div class="callout callout-ok">
         <strong>이렇게 보이면 성공</strong>
-        브라우저에 분석 리포트가 열리고, Step 4에서 넣은 기업 이름·분기 실적·차트가 깨지지 않고 표시됩니다.
+        <code>output/report.html</code>을 열면 회사 목록이 나오고, 회사를 누르면 차트와 실적이 보입니다. 인터넷 없이도 열립니다.
       </div>
       <div class="check-footer">
         <label class="check-label">
           <input type="checkbox" data-check="6">
-          <span>Step 6 완료 (최종 HTML 리포트 열람 확인)</span>
+          <span>Step 6 완료 (리포트 열람 확인)</span>
         </label>
-        <button type="button" class="btn copy-btn" data-copy-target="prompt-s6">이 단계 AI 질문 복사</button>
       </div>
-      <pre class="hidden-meta" id="prompt-s6">Step 6(HTML 리포트 빌드)을 진행 중이야. npm run build를 실행할 때 prebuild(verify-protected-runtime.mjs)가 실패하지 않는지, 최종 단일 HTML 파일이 어느 경로에 생성되는지 확인해줘.</pre>
     </article>
+
+    <section class="step-card" id="tools">
+      <div class="step-header">
+        <div>
+          <div class="step-kicker">설치 목록</div>
+          <h2>설치되는 도구</h2>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>이름</th><th>출처</th><th>하는 일</th><th>설치</th></tr></thead>
+        <tbody>
+          <tr><td><strong>company-report 스킬</strong></td><td>직접 제작</td><td>AI가 수집, 제품 매출 정리, 빌드, 확인 순서를 따르게 합니다.</td><td>Step 1</td></tr>
+          <tr><td><strong>Korea Trade CLI + 스킬</strong></td><td>직접 제작</td><td>관세청 수출입 통계, HS 품목코드, OpenDART 공시를 조회합니다.</td><td>Step 1</td></tr>
+          <tr><td><strong>리포트 프로그램</strong></td><td>직접 제작</td><td>공시·재무·주가 수집과 HTML 화면입니다.</td><td>Step 1</td></tr>
+          <tr><td><strong>ego-browser</strong></td><td>외부 도구</td><td>AI가 브라우저를 조작합니다. 공식 사이트에서 받습니다.</td><td>Step 2</td></tr>
+          <tr><td><strong>Python · Node.js</strong></td><td>외부 도구</td><td>위 프로그램을 실행합니다. 없을 때만 설치합니다.</td><td>Step 1</td></tr>
+        </tbody>
+      </table>
+      <p>이 리포트는 MCP 서버를 쓰지 않으므로 따로 연결할 MCP는 없습니다.</p>
+    </section>
+
+    <section class="step-card" id="more">
+      <div class="step-header">
+        <div>
+          <div class="step-kicker">완성한 뒤</div>
+          <h2>더 해보기</h2>
+        </div>
+      </div>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>기업을 더 넣기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-more-add">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-more-add">리포트에 이 회사들을 추가해줘: (회사 이름)
+종목코드를 먼저 확인받고, 추가한 회사만 수집해서 제품별 매출을 정리한 뒤 리포트를 다시 만들어줘.</pre>
+      </div>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>최신 자료로 갱신</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-more-update">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-more-update">리포트를 오늘 기준으로 갱신해줘. 새 분기 보고서가 나왔으면 연도와 분기를 바꿔도 되는지 먼저 물어봐.
+scripts/collect.py --refresh로 다시 받고, 분기가 바뀌면 제품별 매출도 새 보고서로 다시 정리한 뒤 리포트를 만들어줘.</pre>
+      </div>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>수출입 통계 보기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-more-trade">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-more-trade">cli-anything-korea-trade 스킬을 읽고 (회사 이름)의 주요 제품과 관련된 수출 품목과 국가별 흐름을 조사해줘.
+필요한 공공데이터포털 인증키와 관세청 HS부호 파일을 어디서 받는지 안내해줘. 키는 내가 .env의 DATA_GO_KR_KEY에 직접 넣을게.
+회사 실적이 아니라 품목 전체 통계라는 점을 구분해서 설명해줘.</pre>
+      </div>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>화면 바꾸기</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-more-design">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-more-design">리포트 화면에서 (바꾸고 싶은 점)을 고쳐줘.
+report_app/src의 화면 파일만 수정하고, 다시 만든 뒤 브라우저로 확인해줘.</pre>
+      </div>
+    </section>
 
     <!-- FAQ -->
     <section class="step-card" id="faq">
       <div class="step-header">
         <div>
-          <div class="step-kicker">Troubleshooting</div>
-          <h2>자주 막히는 문제 &amp; 바로 해결하기</h2>
+          <div class="step-kicker">막힐 때</div>
+          <h2>이 프롬프트를 붙여넣으세요</h2>
         </div>
+      </div>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>오류가 났을 때</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-help">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-help">방금 단계에서 막혔어. 오류 내용을 직접 확인하고 원인 한 줄과 다음 행동 하나만 먼저 알려줘.
+네가 고칠 수 있으면 고치고 scripts/check.py로 다시 점검해줘. 인증키 값은 출력하지 마.</pre>
+      </div>
+      <div class="block-wrap">
+        <div class="block-head">
+          <span>나중에 이어서 할 때</span>
+          <button type="button" class="btn btn-primary copy-btn" data-copy-target="prompt-resume">복사</button>
+        </div>
+        <pre class="block-prompt" id="prompt-resume">이 폴더의 AGENTS.md와 company-report 스킬을 읽고, scripts/check.py 결과와 만들어진 파일을 보고
+내가 어디까지 했는지 알려줘. 그다음 할 일 하나를 골라 이어서 도와줘.</pre>
       </div>
 
       <details>
-        <summary>Q1. “API 키가 없습니다. --api-key-file 또는 DART_API_KEY를 설정하세요.” 에러가 나요</summary>
-        <p>터미널이 <code>.env</code> 파일을 아직 불러오지 못했거나 <code>.env</code> 파일 안의 변수 이름이 잘못된 경우입니다.
-        Step 5의 <code>set -a &amp;&amp; source .env &amp;&amp; set +a</code>를 먼저 실행하고, <code>.env</code> 안에 <code>DART_API_KEY=...</code>가 따옴표·공백 없이 정확히 적혀 있는지 확인하세요.</p>
+        <summary>인증키가 비어 있다고 나와요</summary>
+        <p><code>.env</code>를 저장하지 않았거나 다른 폴더의 파일을 고친 경우입니다. AI에게 “.env를 다시 열어줘”라고 하고
+        <code>DART_API_KEY=</code> 바로 뒤에 키가 있는지 직접 확인한 뒤 저장하세요.</p>
       </details>
 
       <details>
-        <summary>Q2. OpenDART에서 호출 횟수 초과 / 일일 한도 에러가 나요</summary>
-        <p>무료 키는 하루/초당 호출 제한이 있습니다. 이미 수집된 기업 데이터는 캐시로 재사용하고, 처음에는 3~5개 기업으로 테스트하세요. 한도를 다 썼다면 다음 날 이어서 실행하면 됩니다.</p>
+        <summary>OpenDART 한도를 넘었다고 나와요 (오류 020)</summary>
+        <p>하루 호출 횟수를 다 쓴 것입니다. 받은 자료는 남아 있으니 다음 날 “수집을 이어서 해줘”라고 하면 됩니다.</p>
       </details>
 
       <details>
-        <summary>Q3. <code>npm run build</code> 중 <code>verify-protected-runtime.mjs</code> 오류가 나요</summary>
-        <p>리포트 앱의 보호된 런타임 JS 파일이 수정되었을 때 나는 정상적인 보안 검사입니다. 런타임 파일은 원본으로 되돌리고, 데이터 파일(<code>src/data.json</code>)만 교체한 뒤 다시 빌드하세요.</p>
+        <summary>은행·보험·증권사는 매출 흐름이 안 나와요</summary>
+        <p>손익계산서 구조가 일반 기업과 달라 매출 흐름을 만들지 않습니다. 주가와 공시는 그대로 볼 수 있습니다.</p>
       </details>
 
       <details>
-        <summary>Q4. HTML을 열었는데 화면이 하얗거나 데이터가 안 보여요</summary>
-        <p><code>dist/index.html</code>과 스냅샷 데이터(<code>snapshot.*.json</code>)가 분리된 상태일 수 있습니다. 단일 HTML 파일(오프라인 export 본)인지 확인하거나, AI에게 브라우저 개발자 도구 콘솔 에러를 읽어 달라고 요청하세요.</p>
-      </details>
-
-      <details>
-        <summary>Q5. 중간에 길을 잃었거나 에러가 무섭게 길게 나왔어요</summary>
-        <p>화면의 맨 위/맨 아래 30줄만 복사해서 AI에게 “아래 에러의 원인 1줄과, 내가 지금 복사해서 붙여넣을 다음 명령어 1개만 알려줘”라고 물어보세요.</p>
+        <summary>“통과”는 사도 된다는 뜻인가요?</summary>
+        <p>아닙니다. 최근 분기 매출과 영업이익이 전년보다 나아졌는지를 나눈 표시입니다. 투자 권유가 아닙니다.</p>
       </details>
     </section>
   </main>
@@ -1064,7 +993,7 @@ npm run build</pre>
 
 <script>
 (() => {
-  const STORAGE_KEY = "dart_report_friend_guide_v1";
+  const STORAGE_KEY = "dart_report_friend_guide_v2";
   const TOTAL_STEPS = 7; // 0..6
 
   const state = loadState();
@@ -1127,21 +1056,6 @@ npm run build</pre>
     });
   });
 
-  // OS Switch tabs
-  document.querySelectorAll(".os-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const os = tab.dataset.os;
-      document.querySelectorAll(".os-tab").forEach((t) => {
-        const active = t.dataset.os === os;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      document.querySelectorAll(".os-panel").forEach((p) => {
-        p.classList.toggle("active", p.dataset.osPanel === os);
-      });
-    });
-  });
-
   async function copyText(text, btn) {
     try {
       await navigator.clipboard.writeText(text);
@@ -1184,7 +1098,7 @@ npm run build</pre>
       lines.push(`- ${ok ? "[완료]" : "[대기]"} Step ${i}: ${title}`);
       if (!ok && nextStep === null) nextStep = `Step ${i} (${title})`;
     }
-    lines.push(nextStep ? `\n다음 진행할 단계: ${nextStep}. 이 단계를 초보자 눈높이로 하나씩 도와줘.` : "\n모든 단계가 완료되었습니다! 결과 리포트 확인 방법을 요약해줘.");
+    lines.push(nextStep ? `\n다음 진행할 단계: ${nextStep}. 이 폴더의 AGENTS.md 규칙에 따라 이 단계를 도와줘.` : "\n모든 단계가 완료되었습니다! 결과 리포트 확인 방법을 요약해줘.");
     copyText(lines.join("\n"), e.currentTarget);
   });
 
